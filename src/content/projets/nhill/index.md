@@ -8,8 +8,7 @@ reponse: Chaque vente porte le nom du caissier, le stock bouge avec chaque vente
 pourQui: Dépôts, pharmacies, quincailleries, boutiques et PME
 stade: En lancement
 site: https://nhill.online
+cadrage: droite
 descriptions:
-  business-tableau-de-bord.webp: Tableau de bord de Nhill sur ordinateur, avec les ventes récentes, les dépenses et les alertes de stock d’une quincaillerie de démonstration.
   pos-panier.webp: Caisse de Nhill, avec les produits d’une quincaillerie de démonstration et le panier en cours.
-  telephone-tableau-de-bord.webp: Tableau de bord de Nhill sur téléphone.
 ---

@@ -45,6 +45,8 @@ const projets = defineCollection({
     objectif: facultatif(texte),
     stade: texte,
     site: facultatif(z.url()),
+    // Partie de l'image visible dans la lettre de l'accueil.
+    cadrage: facultatif(z.enum(['gauche', 'centre', 'droite'])),
     // Texte alternatif de chaque image, rangé par nom de fichier.
     descriptions: facultatif(z.record(z.string(), texte)),
   }),

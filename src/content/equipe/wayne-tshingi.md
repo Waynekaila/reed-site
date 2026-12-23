@@ -1,5 +1,5 @@
 ---
-nom: Wayne Tshingi Kaila
+nom: Wayne Tshingi
 role: Fondateur
 fondateur: true
 ordre: 1

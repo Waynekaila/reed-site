@@ -40,4 +40,4 @@ Site statique en Astro et TypeScript, hébergé sur Vercel. Tout est en françai
 
 ## Étape en cours
 
-Refonte du style, avec des images pour chaque projet. Ensuite : la mise en ligne.
+Le site est en ligne : https://reed-site-phi.vercel.app. Chaque changement passe par une pull request.

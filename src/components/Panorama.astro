@@ -1,0 +1,94 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Scene from './Scene.astro';
+import { adresseDe } from '../lib/contenus';
+import { styleDe } from '../lib/couleurs';
+
+interface Props {
+  projets: CollectionEntry<'projets'>[];
+}
+
+const { projets } = Astro.props;
+---
+
+<ul class={projets.length < 3 ? 'large' : undefined}>
+  {
+    projets.map((projet) => (
+      <li style={styleDe(projet.id)}>
+        <a href={adresseDe(projet)}>
+          <span class="vue"><Scene projet={projet} /></span>
+          <span class="sol">
+            <span class="nom">{projet.data.nom}</span>
+            <span>{projet.data.nature}</span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-auto-flow: row;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--blanc);
+    text-decoration: none;
+  }
+
+  a:focus-visible {
+    outline-offset: -6px;
+  }
+
+  span {
+    display: block;
+  }
+
+  .vue {
+    height: clamp(14rem, 66vw, 24rem);
+    background: var(--fond);
+  }
+
+  /* Le sol passe d'un projet à l'autre sans coupure. */
+  .sol {
+    flex: 1;
+    padding: 1.1rem var(--marge) 1.6rem;
+    background: var(--terre);
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .nom {
+    margin-bottom: 0.2rem;
+    font-size: clamp(1.75rem, 2.7vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: underline transparent;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.14em;
+  }
+
+  a:is(:hover, :focus-visible) .nom {
+    text-decoration-color: currentColor;
+  }
+
+  @media (min-width: 640px) {
+    ul {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
+    .vue {
+      height: clamp(15rem, min(27vw, 48svh), 32rem);
+    }
+
+    .large .vue {
+      height: 35vw;
+    }
+  }
+</style>

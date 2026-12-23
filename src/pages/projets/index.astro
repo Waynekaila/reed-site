@@ -1,7 +1,8 @@
 ---
 import Page from '../../layouts/Page.astro';
-import Lettre from '../../components/Lettre.astro';
-import { adresseDe, lettreDe, lireProjets } from '../../lib/contenus';
+import Panorama from '../../components/Panorama.astro';
+import { lireProjets, projetsEnVedette } from '../../lib/contenus';
+import { adresseDe } from '../../lib/contenus';
 
 const projets = await lireProjets();
 ---
@@ -11,128 +12,69 @@ const projets = await lireProjets();
   titre="Projets, REED"
   description={`Les projets de REED : ${projets.map(({ data }) => data.nom).join(', ')}.`}
 >
+  <div class="page"><h1 class="titre-page">Projets</h1></div>
+  <Panorama projets={projetsEnVedette(projets)} />
   <div class="page">
-    <h1 class="titre-page">Projets</h1>
-    <ul>
-      {
-        projets.map((projet) => {
-          const lettre = lettreDe(projets, projet.id);
-          return (
-            <li class="colonnes">
-              <div class="lettre">{lettre && <Lettre lettre={lettre} projet={projet.id} />}</div>
-              <div class="nom">
-                <h2>
-                  <a href={adresseDe(projet)}>{projet.data.nom}</a>
-                </h2>
-                <p>{projet.data.nature}</p>
-              </div>
-              <dl>
-                <dt>Pour qui</dt>
-                <dd>{projet.data.pourQui}</dd>
-                <dt>Stade</dt>
-                <dd>{projet.data.stade}</dd>
-              </dl>
-            </li>
-          );
-        })
-      }
-    </ul>
+    <table>
+      <thead>
+        <tr><th scope="col">Projet</th><th scope="col">Pour qui</th><th scope="col">Stade</th></tr>
+      </thead>
+      <tbody>
+        {
+          projets.map((projet) => (
+            <tr>
+              <th scope="row"><a href={adresseDe(projet)}>{projet.data.nom}</a></th>
+              <td>{projet.data.pourQui}</td>
+              <td>{projet.data.stade}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
   </div>
 </Page>
 
 <style>
-  ul {
-    padding-bottom: var(--section);
+  table {
+    width: 100%;
+    margin-block: clamp(2.5rem, 5vw, 5rem) var(--section);
+    border-collapse: collapse;
+    text-align: left;
   }
 
-  li {
-    position: relative;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    column-gap: 1.25rem;
-    padding-block: 1.5rem;
-    border-top: 1px solid var(--vert);
+  th,
+  td {
+    padding: 1rem 1.5rem 1rem 0;
+    border-bottom: 1px solid var(--roseau);
+    vertical-align: baseline;
   }
 
-  li:last-child {
-    border-bottom: 1px solid var(--vert);
+  thead th {
+    font-weight: 400;
   }
 
-  .lettre {
-    grid-row: span 2;
-    width: 4.5rem;
+  tbody th {
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.1;
   }
 
-  h2 {
-    margin-bottom: 0.5rem;
-    font-size: clamp(2.5rem, 6.6vw, 7rem);
-    line-height: 0.9;
-  }
-
-  a {
-    text-decoration-color: transparent;
-    text-decoration-thickness: 0.05em;
-    text-underline-offset: 0.12em;
-  }
-
-  /* Toute la ligne ouvre la fiche. */
-  a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-
-  li:hover a {
-    text-decoration-color: currentColor;
-    text-decoration-thickness: 0.05em;
-  }
-
-  a:focus-visible {
-    outline: none;
-  }
-
-  a:focus-visible::after {
-    outline: 3px solid var(--vert);
-    outline-offset: 3px;
-  }
-
-  dl {
-    line-height: 1.35;
-  }
-
-  dt {
-    color: var(--vert-sourd);
-  }
-
-  dd {
-    font-weight: 600;
-  }
-
-  dd + dt {
-    margin-top: 0.75rem;
-  }
-
-  @media (min-width: 640px) {
-    li {
-      grid-template-columns:
-        [r] minmax(0, 104fr) minmax(0, 11fr)
-        [e1] minmax(0, 80fr) minmax(0, 14fr)
-        [e2] minmax(0, 80fr) minmax(0, 14fr)
-        [d] minmax(0, 100fr) [fin];
-      column-gap: 0;
+  @media (max-width: 639px) {
+    thead {
+      display: none;
     }
 
-    .lettre {
-      grid-row: auto;
-      width: clamp(4.5rem, 9vw, 9rem);
+    tr {
+      display: block;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--roseau);
     }
 
-    .nom {
-      grid-column: e1 / d;
-      padding-right: 1.5rem;
-    }
-
-    dl {
-      grid-column: d / fin;
+    th,
+    td {
+      display: block;
+      padding: 0 0 0.3rem;
+      border: 0;
     }
   }
 </style>

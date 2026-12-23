@@ -1,22 +1,22 @@
 @font-face {
-  font-family: 'Barlow';
+  font-family: 'Alegreya Sans';
   font-weight: 400;
   font-display: swap;
-  src: url('../assets/polices/barlow-latin-400-normal.woff2') format('woff2');
+  src: url('../assets/polices/alegreya-sans-latin-400-normal.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Barlow';
-  font-weight: 600;
+  font-family: 'Alegreya Sans';
+  font-weight: 500;
   font-display: swap;
-  src: url('../assets/polices/barlow-latin-600-normal.woff2') format('woff2');
+  src: url('../assets/polices/alegreya-sans-latin-500-normal.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Barlow Condensed';
-  font-weight: 700;
+  font-family: 'Alegreya Sans';
+  font-weight: 800;
   font-display: swap;
-  src: url('../assets/polices/barlow-condensed-latin-700-normal.woff2') format('woff2');
+  src: url('../assets/polices/alegreya-sans-latin-800-normal.woff2') format('woff2');
 }
 
 :root {
@@ -25,10 +25,15 @@
   --vert-sourd: #4f6b5c;
   --roseau: #c5d1c6;
 
-  --texte: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
-  --titres: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  /* Le terrain : la terre sous chaque scène, et un ciel par projet. */
+  --terre: #5a3a26;
+  --sable: #e9c98f;
+  --ciel: #bcd3dc;
+  --nuit: #0e3b2d;
 
-  --marge: clamp(1rem, 1.7vw, 2rem);
+  --texte: 'Alegreya Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+  --marge: clamp(1.125rem, 3.4vw, 4rem);
   --section: clamp(5rem, 11vw, 10rem);
 }
 
@@ -50,7 +55,7 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* La lettre d'un projet devient l'en-tête de sa fiche. */
+  /* La scène d'un projet devient l'en-tête de sa fiche. */
   @view-transition {
     navigation: auto;
   }
@@ -64,15 +69,15 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  font: 400 1.125rem / 1.5 var(--texte);
+  font: 400 1.25rem / 1.45 var(--texte);
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--titres);
-  font-weight: 700;
-  line-height: 0.98;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
@@ -111,26 +116,10 @@ a:hover {
   padding-inline: var(--marge);
 }
 
-/* La page reprend les colonnes du mot : R, E, E, D. */
-.colonnes {
-  display: grid;
-  row-gap: 1.5rem;
-}
-
-@media (min-width: 640px) {
-  .colonnes {
-    grid-template-columns:
-      [r] minmax(0, 104fr) minmax(0, 11fr)
-      [e1] minmax(0, 80fr) minmax(0, 14fr)
-      [e2] minmax(0, 80fr) minmax(0, 14fr)
-      [d] minmax(0, 100fr) [fin];
-  }
-}
-
 .titre-page {
   padding-block: clamp(2.5rem, 6vw, 6rem) clamp(2rem, 4vw, 4rem);
-  font-size: clamp(3.5rem, 11vw, 11rem);
-  line-height: 0.88;
+  font-size: clamp(3rem, 7.4vw, 8rem);
+  line-height: 0.92;
 }
 
 .discret {
@@ -139,24 +128,16 @@ a:hover {
 
 .bouton {
   display: inline-block;
-  padding: 0.85rem 1.4rem;
+  padding: 0.7rem 1.3rem 0.8rem;
+  border-radius: 4px;
   background: var(--vert);
   color: var(--blanc);
-  font-weight: 600;
+  font-weight: 800;
   text-decoration-color: transparent;
 }
 
 .bouton:hover {
   text-decoration-color: currentColor;
-}
-
-.bouton.clair {
-  background: var(--blanc);
-  color: var(--vert);
-}
-
-.bouton.clair:focus-visible {
-  outline-color: var(--blanc);
 }
 
 .hors-ecran {

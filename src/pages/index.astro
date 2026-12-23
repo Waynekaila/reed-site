@@ -1,97 +1,87 @@
 ---
 import { render } from 'astro:content';
 import Page from '../layouts/Page.astro';
-import MotReed from '../components/MotReed.astro';
-import Navigation from '../components/Navigation.astro';
+import Panorama from '../components/Panorama.astro';
 import ProjetAccueil from '../components/ProjetAccueil.astro';
 import Equipe from '../components/Equipe.astro';
-import Principe from '../components/Principe.astro';
 import Bandeau from '../components/Bandeau.astro';
-import { adresseDe, lireProjets, lireReed, projetsDesLettres } from '../lib/contenus';
+import { lireProjets, lireReed, projetsEnVedette } from '../lib/contenus';
 
 const reed = await lireReed();
 const projets = await lireProjets();
 const { Content: Definition } = await render(reed);
-
-const { signature } = reed.data;
+const { signature, principe } = reed.data;
 ---
 
 <Page
   partage="accueil"
-  accueil
   titre={`REED, ${signature}`}
   description="REED est une structure d’innovation et de développement technologique, à Kinshasa. Des problèmes réels, des solutions concrètes."
 >
-  <header class="page entree">
-    <h1 class="hors-ecran">REED</h1>
-    <MotReed projets={projetsDesLettres(projets)} lien={adresseDe} />
-    <Navigation />
-  </header>
-
-  <main id="contenu" tabindex="-1">
-    <section class="page colonnes presentation" aria-label="Présentation">
+  <div class="page entree">
+    <h1><span>{principe[0]}</span> <span>{principe[1]}</span></h1>
+    <div class="definition">
+      <Definition />
       <p class="signature" lang="en">{signature}</p>
-      <div class="definition"><Definition /></div>
-    </section>
+    </div>
+  </div>
+  <Panorama projets={projetsEnVedette(projets)} />
 
-    <Principe />
+  <section id="projets" aria-labelledby="titre-projets">
+    <h2 id="titre-projets" class="hors-ecran">Projets</h2>
+    {projets.map((projet) => <ProjetAccueil projet={projet} />)}
+  </section>
 
-    <section id="projets" class="page">
-      <h2>Projets</h2>
-      {projets.map((projet) => <ProjetAccueil projet={projet} />)}
-    </section>
+  <section id="equipe" class="page equipe">
+    <h2>Équipe</h2>
+    <Equipe />
+  </section>
 
-    <section id="equipe" class="page equipe">
-      <h2>Équipe</h2>
-      <Equipe />
-    </section>
-
-    <Bandeau />
-  </main>
+  <Bandeau />
 </Page>
 
 <style>
   .entree {
-    padding-top: var(--marge);
+    display: grid;
+    gap: 1.25rem 3rem;
+    padding-block: clamp(1.25rem, 3vw, 3rem) clamp(1.75rem, 3vw, 3rem);
   }
 
-  main:focus {
-    outline: none;
-  }
-
-  .presentation {
-    padding-top: clamp(1.5rem, 3vw, 3rem);
-  }
-
-  .signature {
-    font: 700 clamp(2.25rem, 3.6vw, 4rem) / 0.98 var(--titres);
+  h1 {
+    font-size: clamp(2.6rem, 5.2vw, 5.75rem);
+    line-height: 0.95;
   }
 
   .definition {
-    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+    font-size: clamp(1.1875rem, 1.45vw, 1.5rem);
     line-height: 1.4;
   }
 
-  .definition :global(p) {
-    max-width: 46ch;
-  }
-
-  h2 {
-    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-    font-size: clamp(2rem, 3vw, 3rem);
+  .signature {
+    margin-top: 0.75rem;
+    font-weight: 800;
   }
 
   .equipe {
-    padding-block: clamp(2rem, 5vw, 5rem) var(--section);
+    padding-block: clamp(4rem, 8vw, 8rem);
+  }
+
+  .equipe h2 {
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    font-size: clamp(2.5rem, 4.6vw, 4.75rem);
   }
 
   @media (min-width: 640px) {
-    .signature {
-      grid-column: r;
+    h1 span {
+      display: block;
     }
+  }
 
-    .definition {
-      grid-column: e1 / fin;
+  @media (min-width: 1000px) {
+    .entree {
+      grid-template-columns: auto minmax(0, 27rem);
+      align-items: end;
+      justify-content: space-between;
     }
   }
 </style>

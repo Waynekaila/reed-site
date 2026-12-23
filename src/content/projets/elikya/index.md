@@ -9,4 +9,10 @@ reponse: "Un outil qui guide le répétiteur, le parent ou l’enseignant, séan
 pourQui: Répétiteurs, parents et enseignants
 stade: En développement
 site:
+legende: Écrans de l’application, avec des prénoms fictifs.
+descriptions:
+  1-accueil.webp: Accueil d’Elikya, avec la séance du jour et le profil de chaque enfant.
+  2-question.webp: Question de diagnostic dans Elikya, sur une bande coloriée.
+  3-seance.webp: Étape d’une séance guidée dans Elikya, avec ce que l’adulte dit et ce que l’enfant fait.
+  4-resultat.webp: Résultat d’un test dans Elikya, palier réussi.
 ---

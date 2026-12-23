@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import barlow400 from '../assets/polices/barlow-latin-400-normal.woff2?url';
-import condensed700 from '../assets/polices/barlow-condensed-latin-700-normal.woff2?url';
+import texte400 from '../assets/polices/alegreya-sans-latin-400-normal.woff2?url';
+import titres800 from '../assets/polices/alegreya-sans-latin-800-normal.woff2?url';
 import Navigation from '../components/Navigation.astro';
 import logo from '../assets/logo/reed-logo.svg?raw';
 import PiedDePage from '../components/PiedDePage.astro';
@@ -11,11 +11,9 @@ interface Props {
   description: string;
   /** Nom de l'image de partage, dans /partage/. */
   partage: string;
-  /** L'accueil ouvre sur le mot REED et place lui-même son menu. */
-  accueil?: boolean;
 }
 
-const { titre, description, partage, accueil = false } = Astro.props;
+const { titre, description, partage } = Astro.props;
 const introuvable = Astro.url.pathname.startsWith('/404');
 // WhatsApp exige des adresses complètes.
 const adresse = new URL(Astro.url.pathname, Astro.site).href;
@@ -46,26 +44,18 @@ const image = new URL(`/partage/${partage}.png`, Astro.site).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preload" href={condensed700} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={barlow400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={titres800} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={texte400} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
-    {
-      accueil ? (
-        <slot />
-      ) : (
-        <>
-          <header class="page entete">
-            <a href="/" aria-label="REED, accueil" set:html={logo} />
-            <Navigation />
-          </header>
-          <main id="contenu" tabindex="-1">
-            <slot />
-          </main>
-        </>
-      )
-    }
+    <header class="page entete">
+      <a href="/" aria-label="REED, accueil" set:html={logo} />
+      <Navigation />
+    </header>
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
     <PiedDePage />
   </body>
 </html>

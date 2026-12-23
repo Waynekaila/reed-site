@@ -42,7 +42,7 @@ const action = email ? 'Écrire un e-mail' : 'Écrire sur LinkedIn';
     <ul>
       {
         liens.map(({ id, titre, texte, href }) => (
-          <li id={id} class="colonnes">
+          <li id={id}>
             <h2>{titre}</h2>
             <p>{texte}</p>
             <div>
@@ -76,47 +76,29 @@ const action = email ? 'Écrire un e-mail' : 'Écrire sur LinkedIn';
 
 <style>
   li {
+    display: grid;
+    gap: 0.75rem 3rem;
+    align-items: center;
     padding-block: 1.75rem;
-    border-top: 1px solid var(--vert);
+    border-top: 1px solid var(--roseau);
     scroll-margin-top: 1rem;
   }
 
   li:last-child {
-    border-bottom: 1px solid var(--vert);
+    border-bottom: 1px solid var(--roseau);
   }
 
   h2 {
-    font-size: clamp(2.25rem, 3.6vw, 4rem);
-  }
-
-  li p {
-    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+    font-size: clamp(1.875rem, 3vw, 3rem);
   }
 
   .note {
     padding-block: 1.75rem var(--section);
   }
 
-  @media (min-width: 640px) {
-    h2 {
-      grid-column: r / e1;
-      padding-right: 0.75rem;
-    }
-
-    li p,
-    li div {
-      grid-column: e1 / fin;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    li p {
-      grid-column: e1 / d;
-      padding-right: calc(14 / 403 * 100vw);
-    }
-
-    li div {
-      grid-column: d;
+  @media (min-width: 900px) {
+    li {
+      grid-template-columns: 1fr 1fr auto;
     }
   }
 </style>

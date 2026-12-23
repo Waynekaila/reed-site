@@ -1,0 +1,88 @@
+---
+const pots = [
+  { x: 122, couleur: '#D9822B' },
+  { x: 150, couleur: '#EEF1EC' },
+  { x: 178, couleur: '#2F7A5E' },
+  { x: 290, couleur: '#2F7A5E' },
+  { x: 318, couleur: '#D9822B' },
+  { x: 346, couleur: '#EEF1EC' },
+];
+const bandes = Array.from({ length: 9 }, (_, i) => 72 + i * 36);
+---
+
+<svg viewBox="0 0 480 350" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <g transform="translate(-14 0)">
+  <g stroke="#22392F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M88 96H380V350H88Z" fill="#F7F4EC"></path>
+    <path d="M102 128H366V350H102Z" fill="#7F9FAD"></path>
+    <path d="M110 204H358" fill="none" stroke-width="6"></path>
+    {
+      pots.map(({ x, couleur }) => (
+        <g>
+          <path d={`M${x} 176H${x + 22}V202H${x}Z`} fill={couleur} />
+          <path d={`M${x - 2} 172H${x + 24}V179H${x - 2}Z`} fill="#C5D1C6" stroke-width="3" />
+        </g>
+      ))
+    }
+    <path d="M96 48H372V88H96Z" fill="#22392F"></path>
+    {
+      bandes.map((x, i) => (
+        <path
+          d={`M${x + (234 - x) * 0.12} 92H${x + 36 + (198 - x) * 0.12}L${x + 36} 134Q${x + 18} 152 ${x} 134Z`}
+          fill={i % 2 ? '#F7F4EC' : '#D9822B'}
+        />
+      ))
+    }
+    <path d="M92 272H376V350H92Z" fill="#B9793F"></path>
+    <path d="M82 258H386V274H82Z" fill="#E9C98F"></path>
+    <path d="M160 284V350M234 284V350M308 284V350" fill="none" stroke-width="3"></path>
+    <!-- La caisse -->
+    <path d="M176 178H292V250H176Z" fill="#0D2236" stroke-width="5"></path>
+    <path d="M164 250H304L298 258H170Z" fill="#C5D1C6"></path>
+    <!-- Sacs de ciment -->
+    <g fill="#C5D1C6">
+      <path d="M392 322Q388 336 392 350H462Q466 336 462 322Q427 316 392 322Z"></path>
+      <path d="M396 294Q392 308 396 322H458Q462 308 458 294Q427 288 396 294Z"></path>
+      <path d="M400 266Q396 280 400 294H454Q458 280 454 266Q427 260 400 266Z"></path>
+    </g>
+  </g>
+  <text x="234" y="77" text-anchor="middle" fill="#F7F4EC" font-size="29" font-weight="800">Quincaillerie</text>
+  <path d="M183 185H285V193H183Z" fill="#23435E"></path>
+  <path d="M183 196H250V243H183Z" fill="#EEF1EC"></path>
+  <path d="M253 196H285V243H253Z" fill="#FFFFFF"></path>
+  <path d="M187 200H206V212H187ZM209 200H228V212H209ZM231 200H247V212H231ZM187 215H206V227H187Z" fill="#B9CDD8"></path>
+  <g class="lignes" fill="#7F9FAD">
+    <path d="M256 200H282V204H256Z"></path>
+    <path d="M256 208H282V212H256Z"></path>
+    <path d="M256 216H282V220H256Z"></path>
+  </g>
+  <path d="M256 231H282V240H256Z" fill="#D9822B"></path>
+  </g>
+</svg>
+
+<style>
+  .lignes path {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(a:is(:hover, :focus-visible)) .lignes path {
+      animation: ligne 260ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+    }
+
+    .lignes path:nth-child(2) {
+      animation-delay: 180ms !important;
+    }
+
+    .lignes path:nth-child(3) {
+      animation-delay: 360ms !important;
+    }
+  }
+
+  @keyframes ligne {
+    from {
+      transform: scaleX(0);
+    }
+  }
+</style>

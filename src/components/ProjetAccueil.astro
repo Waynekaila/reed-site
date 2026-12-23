@@ -1,8 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { Picture } from 'astro:assets';
-import Cartouche from './Cartouche.astro';
+import Vues from './Vues.astro';
+import DessinMotoculteur from './DessinMotoculteur.astro';
 import { adresseDe, imagesDe } from '../lib/contenus';
+import { styleDe } from '../lib/couleurs';
 
 interface Props {
   projet: CollectionEntry<'projets'>;
@@ -11,171 +12,85 @@ interface Props {
 const { projet } = Astro.props;
 const { data } = projet;
 const images = imagesDe(projet);
-const image = images[0];
-// Sur téléphone, une image en hauteur reste lisible.
-const enHauteur = images.find(({ src }) => src.height > src.width);
-const champs = [
-  { nom: 'Pour qui', valeur: data.pourQui },
-  { nom: 'Objectif', valeur: data.objectif },
-  { nom: 'Stade', valeur: data.stade },
-  { nom: 'Site', valeur: data.site && new URL(data.site).hostname, href: data.site },
-];
+const hautes = images.filter(({ src }) => src.height > src.width);
+const montrees = hautes.length ? hautes.slice(0, 4) : images.slice(0, 1);
+const dessin = projet.id === 'motoculteur-electrique' && !images.length;
 ---
 
-<article id={projet.id} class:list={['colonnes', { image }]}>
-  <header>
+<article id={projet.id} style={styleDe(projet.id)}>
+  <div class="page texte">
     <h3>{data.nom}</h3>
-    <p class="discret">{data.nature}</p>
-    <p><a href={adresseDe(projet)} aria-label={`Voir le projet ${data.nom}`}>Voir le projet</a></p>
-  </header>
-  <div class="probleme">
-    <h4>Le problème</h4>
-    <p>{data.probleme}</p>
+    <div>
+      <p class="probleme">{data.probleme}</p>
+      <p>{data.reponse}</p>
+      <p>
+        <a class="bouton" href={adresseDe(projet)}>
+          Voir le projet<span class="hors-ecran"> {data.nom}</span>
+        </a>
+      </p>
+    </div>
   </div>
-  <div class="reponse">
-    <h4>Notre réponse</h4>
-    <p>{data.reponse}</p>
-    {data.accroche && <p class="accroche">{data.accroche}</p>}
-  </div>
-  <div class="cartouche"><Cartouche champs={champs} /></div>
   {
-    image && (
-      <Picture
-        src={image.src}
-        alt={image.alt}
-        formats={['avif']}
-        fallbackFormat="webp"
-        widths={[400, 640, 960, 1280]}
-        sizes="(min-width: 640px) 71vw, 92vw"
-        loading="lazy"
-        decoding="async"
-        pictureAttributes={{ class: enHauteur ? 'vue large' : 'vue' }}
-      />
-    )
-  }
-  {
-    enHauteur && (
-      <Picture
-        src={enHauteur.src}
-        alt={enHauteur.alt}
-        formats={['avif']}
-        fallbackFormat="webp"
-        widths={[390, 780]}
-        sizes="92vw"
-        loading="lazy"
-        decoding="async"
-        pictureAttributes={{ class: 'vue haute' }}
-      />
+    (montrees.length > 0 || dessin) && (
+      <div class:list={['page', 'champ', { dessin }]}>
+        {dessin ? <DessinMotoculteur /> : <Vues images={montrees} />}
+        {data.legende && <p class="legende">{data.legende}</p>}
+      </div>
     )
   }
 </article>
 
 <style>
   article {
-    padding-block: 1.25rem clamp(3.5rem, 6vw, 5.5rem);
-    border-top: 1px solid var(--roseau);
     scroll-margin-top: 1rem;
   }
 
+  .texte {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(3.5rem, 7vw, 7rem) clamp(2.5rem, 4vw, 4rem);
+  }
+
   h3 {
-    font-size: clamp(2.75rem, 5vw, 5rem);
-    line-height: 0.92;
+    font-size: clamp(2.5rem, 4.6vw, 4.75rem);
   }
 
-  header p {
-    margin-top: 0.6rem;
+  p + p {
+    margin-top: 1.25rem;
   }
 
-  h4 {
-    margin-bottom: 0.35rem;
-    font-size: 1.125rem;
-    font-weight: 600;
+  .probleme {
+    font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.25;
   }
 
-  .accroche {
-    margin-top: 1rem;
-    font-weight: 600;
+  .champ {
+    overflow: hidden;
+    padding-block: clamp(2rem, 5vw, 5rem);
+    background: var(--fond);
   }
 
-  .vue {
-    order: -1;
+  .champ :global(.vues:not(.hautes)) {
+    max-width: 66rem;
+    margin-inline: auto;
   }
 
-  .vue :global(img) {
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--roseau);
+  .legende {
+    margin: 1.25rem auto 0;
+    color: var(--sur-fond);
+    font-size: 1rem;
+    text-align: center;
   }
 
-  .haute :global(img) {
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: top;
+  .dessin {
+    padding-bottom: 0;
   }
 
-  @media (max-width: 639px) {
-    .large {
-      display: none;
-    }
-  }
-
-  header {
-    order: -2;
-  }
-
-  @media (min-width: 640px) {
-    .haute {
-      display: none;
-    }
-
-    header {
-      grid-column: r;
-    }
-
-    .probleme,
-    .reponse,
-    .cartouche,
-    .vue {
-      grid-column: e1 / fin;
-    }
-
-    .vue {
-      order: 0;
-    }
-
-    header {
-      grid-row: 1 / span 2;
-    }
-
-    .image .cartouche {
-      order: 1;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    header {
-      grid-row: 1;
-    }
-
-    .probleme {
-      grid-column: e1;
-    }
-
-    .reponse {
-      grid-column: e2;
-    }
-
-    .cartouche {
-      grid-column: d;
-    }
-
-    .image .reponse {
-      grid-column: e2 / fin;
-    }
-
-    /* Avec une image, le cartouche s'accroche sous son coin bas droit, sans rien cacher. */
-    .image .cartouche {
-      margin-top: calc(-1.5rem - 1px);
+  @media (min-width: 800px) {
+    .texte {
+      grid-template-columns: 1fr 1.6fr;
+      gap: 3rem;
     }
   }
 </style>

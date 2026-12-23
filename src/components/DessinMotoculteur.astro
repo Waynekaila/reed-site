@@ -1,0 +1,52 @@
+---
+import Motoculteur from './scenes/Motoculteur.astro';
+---
+
+<figure>
+  <svg viewBox="20 70 790 420" role="img" aria-label="Dessin de profil d’un motoculteur à moteur électrique : le moteur est au-dessus des fraises, le guidon à l’arrière.">
+    <path d="M-2000 478H3000V900H-2000Z" fill="#5A3A26"></path>
+    <Motoculteur />
+    <g class="reperes" fill="none" stroke="#22392F" stroke-width="2.500">
+      <path d="M290 194V128H250"></path>
+      <path d="M738 192V262H752"></path>
+      <path d="M304 408L262 372H176"></path>
+      <circle cx="290" cy="194" r="5" fill="#22392F"></circle>
+      <circle cx="738" cy="192" r="5" fill="#22392F"></circle>
+      <circle cx="304" cy="408" r="5" fill="#22392F"></circle>
+    </g>
+    <g class="reperes" fill="#22392F" font-size="23">
+      <text x="242" y="122" text-anchor="end" font-weight="800">Moteur électrique</text>
+      <text x="242" y="147" text-anchor="end">à la place du thermique</text>
+      <text x="750" y="288" text-anchor="middle" font-weight="800">Guidon</text>
+      <text x="168" y="379" text-anchor="end" font-weight="800">Fraises</text>
+    </g>
+  </svg>
+  <figcaption>Dessin de principe</figcaption>
+</figure>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 68rem;
+    height: auto;
+    margin-inline: auto;
+    overflow: visible;
+  }
+
+  figcaption {
+    position: relative;
+    margin-inline: calc(-1 * var(--marge));
+    padding: 0.6rem var(--marge) 0.9rem;
+    background: var(--terre);
+    color: var(--blanc);
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  @media (max-width: 639px) {
+    .reperes {
+      display: none;
+    }
+  }
+</style>

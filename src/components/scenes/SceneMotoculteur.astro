@@ -1,0 +1,34 @@
+---
+import Motoculteur from './Motoculteur.astro';
+
+const plants = [18, 52, 86, 430, 462];
+---
+
+<svg viewBox="0 0 480 350" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <circle cx="112" cy="104" r="44" fill="#F6E7C6"></circle>
+  <path d="M-1600 268H-600Q-300 214 -60 262Q90 226 250 256Q380 214 540 250Q800 220 1080 268V350H-1600Z" fill="#D8B171"></path>
+  <path d="M-1600 300H-600Q0 284 480 298T1080 300V350H-1600Z" fill="#8FA86A"></path>
+  {
+    plants.map((x) => (
+      <g transform={`translate(${x} 350)`} fill="#2F7A5E" stroke="#22392F" stroke-width="3" stroke-linejoin="round">
+        <path d="M0 0Q-20 -8 -20 -30Q-4 -24 0 0Z" />
+        <path d="M0 0Q20 -8 20 -30Q4 -24 0 0Z" />
+        <path d="M0 0Q-9 -22 0 -42Q9 -22 0 0Z" />
+      </g>
+    ))
+  }
+  <g class="avance">
+    <g transform="translate(6 96) scale(.53)"><Motoculteur /></g>
+  </g>
+  <path d="M196 352Q208 334 222 344Q238 330 252 344Q268 332 282 345Q298 334 312 345Q328 336 342 346Q358 338 372 352Z" fill="#5A3A26"></path>
+</svg>
+
+<style>
+  .avance {
+    transition: transform 900ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  :global(a:is(:hover, :focus-visible)) .avance {
+    transform: translateX(-16px);
+  }
+</style>

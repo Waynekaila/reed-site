@@ -1,0 +1,121 @@
+---
+import Page from '../layouts/Page.astro';
+import { lienPourEcrire, lireReed } from '../lib/contenus';
+
+const { email, whatsapp } = (await lireReed()).data;
+const numero = whatsapp?.replace(/\D/g, '');
+
+const raisons = [
+  {
+    id: 'probleme',
+    titre: 'Soumettre un problème',
+    texte: 'Décrivez ce que vous voyez sur le terrain, et qui est concerné.',
+    objet: 'Un problème à soumettre à REED',
+  },
+  {
+    id: 'partenariat',
+    titre: 'Proposer un partenariat',
+    texte: 'Dites-nous qui vous êtes et ce que nous pourrions construire ensemble.',
+    objet: 'Une proposition de partenariat avec REED',
+  },
+  {
+    id: 'rejoindre',
+    titre: 'Rejoindre l’équipe',
+    texte: 'Dites-nous ce que vous savez faire et le projet qui vous intéresse.',
+    objet: 'Rejoindre l’équipe de REED',
+  },
+];
+
+const liens = await Promise.all(
+  raisons.map(async (raison) => ({ ...raison, href: await lienPourEcrire(raison.objet) })),
+);
+const action = email ? 'Écrire un e-mail' : 'Écrire sur LinkedIn';
+---
+
+<Page
+  titre="Contact, REED"
+  description="Soumettre un problème, proposer un partenariat ou rejoindre l’équipe de REED, à Kinshasa."
+>
+  <div class="page">
+    <h1 class="titre-page">Contact</h1>
+    <ul>
+      {
+        liens.map(({ id, titre, texte, href }) => (
+          <li id={id} class="colonnes">
+            <h2>{titre}</h2>
+            <p>{texte}</p>
+            <div>
+              <a class="bouton" href={href} aria-label={`${action} : ${titre.toLowerCase()}`}>
+                {action}
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="note">
+      {
+        email ? (
+          <>
+            Notre adresse : <a href={`mailto:${email}`}>{email}</a>
+          </>
+        ) : (
+          'Les messages arrivent à Wayne Tshingi Kaila, fondateur de REED.'
+        )
+      }
+      {numero && (
+        <>
+          <br />
+          WhatsApp : <a href={`https://wa.me/${numero}`}>{whatsapp}</a>
+        </>
+      )}
+    </p>
+  </div>
+</Page>
+
+<style>
+  li {
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--vert);
+    scroll-margin-top: 1rem;
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--vert);
+  }
+
+  h2 {
+    font-size: clamp(2.25rem, 3.6vw, 4rem);
+  }
+
+  li p {
+    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  }
+
+  .note {
+    padding-block: 1.75rem var(--section);
+  }
+
+  @media (min-width: 640px) {
+    h2 {
+      grid-column: r / e1;
+      padding-right: 0.75rem;
+    }
+
+    li p,
+    li div {
+      grid-column: e1 / fin;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    li p {
+      grid-column: e1 / d;
+      padding-right: calc(14 / 403 * 100vw);
+    }
+
+    li div {
+      grid-column: d;
+    }
+  }
+</style>

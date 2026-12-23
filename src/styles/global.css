@@ -50,12 +50,20 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* La lettre d'un projet devient l'en-tête de sa fiche. */
+  @view-transition {
+    navigation: auto;
+  }
+
   html {
     scroll-behavior: smooth;
   }
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   font: 400 1.125rem / 1.5 var(--texte);
 }
 
@@ -117,6 +125,38 @@ a:hover {
       [e2] minmax(0, 80fr) minmax(0, 14fr)
       [d] minmax(0, 100fr) [fin];
   }
+}
+
+.titre-page {
+  padding-block: clamp(2.5rem, 6vw, 6rem) clamp(2rem, 4vw, 4rem);
+  font-size: clamp(3.5rem, 11vw, 11rem);
+  line-height: 0.88;
+}
+
+.discret {
+  color: var(--vert-sourd);
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.85rem 1.4rem;
+  background: var(--vert);
+  color: var(--blanc);
+  font-weight: 600;
+  text-decoration-color: transparent;
+}
+
+.bouton:hover {
+  text-decoration-color: currentColor;
+}
+
+.bouton.clair {
+  background: var(--blanc);
+  color: var(--vert);
+}
+
+.bouton.clair:focus-visible {
+  outline-color: var(--blanc);
 }
 
 .hors-ecran {

@@ -1,0 +1,136 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Portrait from './Portrait.astro';
+import { adresseDe, lireEquipe, lireProjets } from '../lib/contenus';
+
+interface Props {
+  /** Niveau de titre des noms : h3 sur l'accueil, h2 sur la page Équipe. */
+  titre?: 'h2' | 'h3';
+}
+
+const { titre: Nom = 'h3' } = Astro.props;
+const equipe = await lireEquipe();
+const projets = await lireProjets();
+
+const fondateurs = await Promise.all(
+  equipe
+    .filter(({ data }) => data.fondateur)
+    .map(async (personne) => ({ personne, Texte: (await render(personne)).Content })),
+);
+const membres = equipe.filter(({ data }) => !data.fondateur);
+
+const projetsDe = ({ data }: CollectionEntry<'equipe'>) =>
+  projets.filter((projet) => data.projets?.some(({ id }) => id === projet.id));
+---
+
+{
+  fondateurs.map(({ personne, Texte }) => (
+    <article class="colonnes fondateur">
+      <div class="photo">
+        <Portrait personne={personne} sizes="(min-width: 640px) 50vw, 92vw" />
+      </div>
+      <div class="bio">
+        <div>
+          <Nom>{personne.data.nom}</Nom>
+          <p class="role discret">{personne.data.role}</p>
+        </div>
+        <div>
+          <Texte />
+          {personne.data.linkedin && (
+            <p class="lien">
+              <a href={personne.data.linkedin}>LinkedIn de {personne.data.nom}</a>
+            </p>
+          )}
+        </div>
+      </div>
+    </article>
+  ))
+}
+<ul class="membres">
+  {
+    membres.map((personne) => (
+      <li>
+        <Portrait personne={personne} sizes="(min-width: 640px) 24vw, 30vw" />
+        <Nom>{personne.data.nom}</Nom>
+        <p class="role discret">{personne.data.role}</p>
+        {projetsDe(personne).map((projet) => <p><a href={adresseDe(projet)}>{projet.data.nom}</a></p>)}
+        {personne.data.linkedin && (
+          <p>
+            <a href={personne.data.linkedin} aria-label={`LinkedIn de ${personne.data.nom}`}>
+              LinkedIn
+            </a>
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .fondateur :is(h2, h3) {
+    font-size: clamp(2.75rem, 6.6vw, 7.5rem);
+    line-height: 0.92;
+  }
+
+  .fondateur .role {
+    margin-top: 0.6rem;
+  }
+
+  .bio {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .lien {
+    margin-top: 1rem;
+  }
+
+  .membres {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 0.875rem;
+    align-items: start;
+    margin-top: clamp(3rem, 5vw, 5rem);
+    line-height: 1.35;
+  }
+
+  .membres :is(h2, h3) {
+    margin-block: 0.9rem 0.35rem;
+    font-size: clamp(1.375rem, 2.4vw, 2.25rem);
+  }
+
+  @media (max-width: 639px) {
+    .membres {
+      font-size: 1rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .photo {
+      grid-column: r / e2;
+      margin-right: calc(14 / 403 * 100vw);
+    }
+
+    .bio {
+      grid-column: e2 / fin;
+    }
+
+    /* Les membres commencent sous le premier E du mot. */
+    .membres {
+      margin-left: calc(115 / 403 * 100%);
+      gap: 3rem calc(14 / 403 * 100vw);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .membres {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .photo :global(.portrait) {
+      aspect-ratio: 1;
+    }
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+import Page from '../layouts/Page.astro';
+import { lireReed } from '../lib/contenus';
+
+const { email, linkedin } = (await lireReed()).data;
+---
+
+<Page titre="Mentions légales, REED" description="Éditeur, contact et hébergeur du site de REED.">
+  <div class="page">
+    <h1 class="titre-page">Mentions légales</h1>
+    <section class="colonnes">
+      <h2>Éditeur</h2>
+      <p>Wayne Tshingi Kaila, pour REED, Kinshasa.</p>
+    </section>
+    <section class="colonnes">
+      <h2>Contact</h2>
+      <p>
+        {
+          email ? (
+            <a href={`mailto:${email}`}>{email}</a>
+          ) : (
+            <a href={linkedin}>LinkedIn de Wayne Tshingi Kaila</a>
+          )
+        }
+      </p>
+    </section>
+    <section class="colonnes">
+      <h2>Hébergeur</h2>
+      <p>Vercel Inc.</p>
+    </section>
+    <section class="colonnes">
+      <h2>Cookies</h2>
+      <p>Ce site ne dépose aucun cookie.</p>
+    </section>
+  </div>
+</Page>
+
+<style>
+  .page {
+    padding-bottom: var(--section);
+  }
+
+  h1 {
+    font-size: clamp(3rem, 8vw, 8rem);
+  }
+
+  section {
+    row-gap: 0.4rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--roseau);
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  @media (min-width: 640px) {
+    h2 {
+      grid-column: r;
+    }
+
+    p {
+      grid-column: e1 / fin;
+    }
+  }
+</style>

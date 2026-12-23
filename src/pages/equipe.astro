@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro';
+import Equipe from '../components/Equipe.astro';
+---
+
+<Page titre="Équipe, REED" description="Le fondateur et les membres de REED, à Kinshasa.">
+  <div class="page">
+    <h1 class="titre-page">Équipe</h1>
+    <Equipe titre="h2" />
+    <p><a class="bouton" href="/contact/#rejoindre">Rejoindre l’équipe</a></p>
+  </div>
+</Page>
+
+<style>
+  .page {
+    padding-bottom: var(--section);
+  }
+
+  p {
+    margin-top: clamp(3rem, 5vw, 5rem);
+  }
+
+  @media (min-width: 640px) {
+    p {
+      margin-left: calc(115 / 403 * 100%);
+    }
+  }
+</style>

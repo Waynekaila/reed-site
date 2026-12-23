@@ -9,11 +9,17 @@ import PiedDePage from '../components/PiedDePage.astro';
 interface Props {
   titre: string;
   description: string;
+  /** Nom de l'image de partage, dans /partage/. */
+  partage: string;
   /** L'accueil ouvre sur le mot REED et place lui-même son menu. */
   accueil?: boolean;
 }
 
-const { titre, description, accueil = false } = Astro.props;
+const { titre, description, partage, accueil = false } = Astro.props;
+const introuvable = Astro.url.pathname.startsWith('/404');
+// WhatsApp exige des adresses complètes.
+const adresse = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(`/partage/${partage}.png`, Astro.site).href;
 ---
 
 <!doctype html>
@@ -23,8 +29,23 @@ const { titre, description, accueil = false } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre}</title>
     <meta name="description" content={description} />
+    {introuvable ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={adresse} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="REED" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={adresse} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={titre} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#22392F" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href={condensed700} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={barlow400} as="font" type="font/woff2" crossorigin />
   </head>

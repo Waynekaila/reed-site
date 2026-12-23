@@ -31,6 +31,11 @@ Site statique en Astro et TypeScript, hébergé sur Vercel. Tout est en françai
 - Au-delà de trois projets, les lettres prennent les trois fiches marquées `vedette: true`.
 - Le schéma des fiches est dans `src/content.config.ts`.
 
+## Partage
+
+- Chaque page donne à `Page.astro` le nom de son image de 1200 × 630 px, dessinée à la construction par `src/pages/partage/[nom].png.ts`.
+- Les adresses complètes viennent de `VERCEL_PROJECT_PRODUCTION_URL`, fournie par Vercel.
+
 ## Étape en cours
 
-Étape 2 sur 4 : les autres pages. Ensuite : les finitions, puis la mise en ligne.
+Étape 3 sur 4 : partage, plan du site, accessibilité, vitesse et `README.md`. Ensuite : la mise en ligne.

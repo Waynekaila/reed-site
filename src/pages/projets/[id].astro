@@ -37,7 +37,7 @@ const champs = [
 ];
 ---
 
-<Page titre={`${data.nom}, REED`} description={`${data.nature}. ${data.reponse}`}>
+<Page partage={`projet-${projet.id}`} titre={`${data.nom}, REED`} description={`${data.nature}. ${data.reponse}`}>
   <article class:list={['page', { image: premiere }]}>
     <div class="colonnes">
       <div class="lettre">{lettre && <Lettre lettre={lettre} projet={projet.id} />}</div>
@@ -243,22 +243,17 @@ const champs = [
       align-self: end;
     }
 
-    /* Avec une image, le cartouche se pose sur son coin bas droit. */
+    /* Avec une image, le cartouche s'accroche sous son coin bas droit, sans rien cacher. */
     .planche {
+      gap: 0;
       margin-top: clamp(2.5rem, 5vw, 5rem);
     }
 
-    .planche > :global(*) {
-      grid-area: 1 / 1;
-    }
-
     .planche .cartouche {
-      z-index: 1;
-      align-self: end;
+      order: 1;
       justify-self: end;
-      width: calc(100% * 100 / 403 + 0.75rem);
-      padding: 0.75rem 0 0 0.75rem;
-      background: var(--blanc);
+      width: calc(100% * 100 / 403);
+      margin-top: -1px;
     }
   }
 </style>

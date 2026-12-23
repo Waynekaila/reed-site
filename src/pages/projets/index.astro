@@ -7,6 +7,7 @@ const projets = await lireProjets();
 ---
 
 <Page
+  partage="projets"
   titre="Projets, REED"
   description={`Les projets de REED : ${projets.map(({ data }) => data.nom).join(', ')}.`}
 >

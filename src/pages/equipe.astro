@@ -5,18 +5,29 @@ import Equipe from '../components/Equipe.astro';
 
 <Page partage="equipe" titre="Équipe, REED" description="Le fondateur et les membres de REED, à Kinshasa.">
   <div class="page">
-    <h1 class="titre-page">Équipe</h1>
-    <Equipe titre="h2" />
+    <h1 class="titre-page"><span>L’équipe</span> de REED</h1>
+    <Equipe detail />
     <p><a class="bouton" href="/contact/#rejoindre">Rejoindre l’équipe</a></p>
   </div>
 </Page>
 
 <style>
+  h1 {
+    text-align: center;
+  }
+
+  h1 span {
+    display: block;
+    font-weight: 400;
+  }
+
   .page {
     padding-bottom: var(--section);
   }
 
   p {
+    max-width: none;
+    text-align: center;
     margin-top: clamp(3rem, 5vw, 5rem);
   }
 </style>

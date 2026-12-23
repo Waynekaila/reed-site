@@ -1,149 +1,138 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
-import { Picture } from 'astro:assets';
-import { adresseDe, lireEquipe, lireProjets, photoDe } from '../lib/contenus';
+import Portrait from './Portrait.astro';
+import { adresseDe, lireEquipe, lireProjets } from '../lib/contenus';
 
 interface Props {
-  /** Niveau des sous-titres : h3 sur l'accueil, h2 sur la page Équipe. */
-  titre?: 'h2' | 'h3';
+  /** La page Équipe présente le fondateur à part, avec son parcours. */
+  detail?: boolean;
 }
 
-const { titre: Titre = 'h3' } = Astro.props;
+const { detail = false } = Astro.props;
 const equipe = await lireEquipe();
 const projets = await lireProjets();
-const fondateurs = await Promise.all(
+const Nom = detail ? 'h2' : 'h3';
+const presentes = await Promise.all(
   equipe
-    .filter(({ data }) => data.fondateur)
+    .filter(({ data }) => detail && data.fondateur)
     .map(async (personne) => ({ personne, Texte: (await render(personne)).Content })),
 );
-const travaille = (personne: CollectionEntry<'equipe'>, id?: string) =>
-  id ? personne.data.projets?.some((p) => p.id === id) : !personne.data.projets?.length;
-
-// Chacun est rangé sous les projets auxquels il travaille.
-const groupes = [
-  ...projets.map((projet) => ({
-    nom: projet.data.nom,
-    href: adresseDe(projet),
-    membres: equipe.filter((p) => travaille(p, projet.id)),
-  })),
-  { nom: 'REED', href: undefined, membres: equipe.filter((p) => !p.data.fondateur && travaille(p)) },
-].filter(({ membres }) => membres.length);
+const rang = equipe.filter(({ data }) => !(detail && data.fondateur));
+const projetsDe = ({ data }: CollectionEntry<'equipe'>) =>
+  projets.filter((projet) => data.projets?.some(({ id }) => id === projet.id));
 ---
 
 {
-  fondateurs.map(({ personne, Texte }) => {
-    const photo = photoDe(personne.id);
-    return (
-      <article>
-        {photo && (
-          <Picture src={photo} alt={`Portrait de ${personne.data.nom}`} formats={['avif']} fallbackFormat="webp" widths={[320, 640]} sizes="(min-width: 800px) 30vw, 92vw" loading="lazy" decoding="async" />
-        )}
-        <div>
-          <Titre>{personne.data.nom}</Titre>
-          <p>{personne.data.role}</p>
-        </div>
-        <div>
-          <Texte />
+  presentes.map(({ personne, Texte }) => (
+    <article>
+      <Portrait personne={personne} sizes="(min-width: 800px) 22rem, 60vw" />
+      <div>
+        <Nom>{personne.data.nom}</Nom>
+        <p class="role">{personne.data.role}</p>
+        <Texte />
+        <p class="lien">
           {personne.data.linkedin && (
-            <p class="lien">
-              <a href={personne.data.linkedin}>LinkedIn de {personne.data.nom}</a>
-            </p>
+            <a href={personne.data.linkedin}>LinkedIn de {personne.data.nom}</a>
           )}
-        </div>
-      </article>
-    );
-  })
+        </p>
+      </div>
+    </article>
+  ))
 }
-<div class="groupes">
+<ul>
   {
-    groupes.map(({ nom, href, membres }) => (
-      <section>
-        <Titre>{href ? <a href={href}>{nom}</a> : nom}</Titre>
-        <ul>
-          {membres.map((personne) => {
-            const photo = photoDe(personne.id);
-            return (
-              <li>
-                {photo && !personne.data.fondateur && (
-                  <Picture src={photo} alt={`Portrait de ${personne.data.nom}`} formats={['avif']} fallbackFormat="webp" widths={[96, 192]} sizes="96px" loading="lazy" decoding="async" />
-                )}
-                {personne.data.linkedin && !personne.data.fondateur ? (
-                  <a href={personne.data.linkedin} aria-label={`LinkedIn de ${personne.data.nom}`}>{personne.data.nom}</a>
-                ) : (
-                  <span>{personne.data.nom}</span>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+    rang.map((personne) => (
+      <li>
+        <Portrait personne={personne} sizes="(min-width: 640px) 14rem, 42vw" />
+        <Nom>{personne.data.nom}</Nom>
+        {personne.data.fondateur && <p class="role">{personne.data.role}</p>}
+        {projetsDe(personne).map((projet) => (
+          <p>
+            <a href={adresseDe(projet)}>{projet.data.nom}</a>
+          </p>
+        ))}
+        {personne.data.linkedin && (
+          <p>
+            <a href={personne.data.linkedin} aria-label={`LinkedIn de ${personne.data.nom}`}>
+              LinkedIn
+            </a>
+          </p>
+        )}
+      </li>
     ))
   }
-</div>
+</ul>
 
 <style>
-  article {
-    display: grid;
-    gap: 1.25rem 3rem;
-    margin-bottom: clamp(2.5rem, 5vw, 5rem);
-  }
-
-  article :is(h2, h3) {
-    font-size: clamp(2rem, 3.6vw, 3.75rem);
-  }
-
-  article :global(img) {
-    width: 100%;
-    height: auto;
-  }
-
-  .lien {
-    margin-top: 0.75rem;
-  }
-
-  .groupes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: 2.5rem 3rem;
-  }
-
-  .groupes :is(h2, h3) {
-    padding-bottom: 0.7rem;
-    border-bottom: 6px solid var(--terre);
-    font-size: 1.375rem;
-    line-height: 1.1;
-  }
-
-  .groupes :is(h2, h3) a {
-    text-decoration-color: transparent;
-  }
-
-  .groupes :is(h2, h3) a:hover {
-    text-decoration-color: currentColor;
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(2rem, 4.5vw, 4.5rem) clamp(1rem, 3vw, 3rem);
   }
 
   li {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 0.7rem;
-    font-size: clamp(1.375rem, 1.8vw, 1.625rem);
-    line-height: 1.2;
+    width: calc((100% - 1rem) / 2);
+    font-size: 1.125rem;
+    line-height: 1.35;
+    text-align: center;
   }
 
-  li :global(img) {
-    width: 4rem;
-    height: 5rem;
-    object-fit: cover;
+  li :global(.portrait) {
+    width: min(100%, 13.5rem);
+    margin: 0 auto 1.1rem;
+  }
+
+  li :is(h2, h3) {
+    margin-bottom: 0.3rem;
+    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  }
+
+  .role {
+    font-weight: 500;
+  }
+
+  article {
+    display: grid;
+    gap: 1.75rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    max-width: 62rem;
+    margin: 0 auto clamp(3.5rem, 7vw, 7rem);
+  }
+
+  article :global(.portrait) {
+    width: min(70vw, 22rem);
+  }
+
+  article h2 {
+    font-size: clamp(2.25rem, 4vw, 4rem);
+  }
+
+  article .role {
+    margin-block: 0.4rem 1rem;
+    font-size: 1.375rem;
+  }
+
+  .lien {
+    margin-top: 0.9rem;
+  }
+
+  @media (max-width: 799px) {
+    article {
+      justify-items: center;
+      text-align: center;
+    }
   }
 
   @media (min-width: 800px) {
     article {
-      grid-template-columns: 1fr 1.6fr;
+      grid-template-columns: 22rem minmax(0, 1fr);
     }
+  }
 
-    article :global(picture) {
-      grid-row: span 2;
+  @media (min-width: 640px) {
+    li {
+      width: calc((100% - 3 * clamp(1rem, 3vw, 3rem)) / 4 - 0.1px);
     }
   }
 </style>

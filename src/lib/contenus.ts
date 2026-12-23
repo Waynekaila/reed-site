@@ -68,3 +68,11 @@ export function imagesDe(projet: CollectionEntry<'projets'>) {
         `Image du projet ${projet.data.nom}`,
     }));
 }
+
+/** La première lettre du prénom et celle du dernier nom. */
+export const initiales = (nom: string) => {
+  const mots = nom.split(/\s+/).filter(Boolean);
+  return [mots[0], mots.length > 1 ? mots.at(-1) : undefined]
+    .map((mot) => mot?.[0]?.toUpperCase() ?? '')
+    .join('');
+};

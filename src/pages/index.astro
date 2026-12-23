@@ -33,7 +33,7 @@ const { signature, principe } = reed.data;
   </section>
 
   <section id="equipe" class="page equipe">
-    <h2>Équipe</h2>
+    <h2><span>L’équipe</span> de REED</h2>
     <Equipe />
   </section>
 
@@ -67,8 +67,15 @@ const { signature, principe } = reed.data;
   }
 
   .equipe h2 {
-    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-    font-size: clamp(2.5rem, 4.6vw, 4.75rem);
+    margin-bottom: clamp(2.25rem, 4.5vw, 4.5rem);
+    font-size: clamp(2.75rem, 5.2vw, 5.75rem);
+    line-height: 0.95;
+    text-align: center;
+  }
+
+  .equipe h2 span {
+    display: block;
+    font-weight: 400;
   }
 
   @media (min-width: 640px) {

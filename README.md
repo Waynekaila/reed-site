@@ -45,7 +45,7 @@ Le site présente REED, son équipe et ses projets. Vous pouvez tout modifier de
 3. Cliquez sur **Add file**, puis **Upload files**.
 4. Glissez la photo dans la page, puis cliquez sur **Commit changes**.
 
-Prenez une photo en hauteur, d’au moins 800 pixels de large, avec le visage au centre. Les formats acceptés sont JPG, PNG, WebP et AVIF. Les photos HEIC d’un iPhone doivent d’abord être converties en JPG. Le site réduit le poids des photos tout seul.
+La photo s’affiche dans un cercle, en noir et blanc, et reprend ses couleurs quand on passe la souris dessus. Prenez une photo d’au moins 800 pixels de large, avec le visage au centre, un peu vers le haut. Sans photo, le cercle montre les initiales, sur la couleur du projet. Les formats acceptés sont JPG, PNG, WebP et AVIF. Les photos HEIC d’un iPhone doivent d’abord être converties en JPG. Le site réduit le poids des photos tout seul.
 
 ## Ajouter une image à un projet
 

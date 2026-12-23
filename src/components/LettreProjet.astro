@@ -1,0 +1,126 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { lettres, type NomLettre } from '../lib/lettres';
+import { imageDeLettre } from '../lib/contenus';
+
+interface Props {
+  lettre: NomLettre;
+  projet: CollectionEntry<'projets'>;
+  href: string;
+}
+
+const { lettre, projet, href } = Astro.props;
+const { largeur, trace } = lettres[lettre];
+const image = imageDeLettre(projet);
+const decoupe = `decoupe-${projet.id}`;
+---
+
+<a class="lettre" href={href} style={`--l: ${largeur}`}>
+  <svg class="forme" viewBox={`0 0 ${largeur} 180`} aria-hidden="true" focusable="false">
+    <path fill="currentColor" d={trace}></path>
+  </svg>
+  {
+    image && (
+      <span class="ouverture" style={`clip-path: url(#${decoupe})`}>
+        <svg width="0" height="0" aria-hidden="true" focusable="false">
+          <clipPath id={decoupe} clipPathUnits="objectBoundingBox">
+            <path transform={`scale(${1 / largeur} ${1 / 180})`} d={trace} />
+          </clipPath>
+        </svg>
+        <Picture
+          src={image.src}
+          alt=""
+          formats={['avif']}
+        fallbackFormat="webp"
+          widths={[240, 390]}
+          sizes="25vw"
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
+        />
+        {/* Un contour garde la lettre lisible quand l'image est claire. */}
+        <svg class="contour" viewBox={`0 0 ${largeur} 180`} aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="2.4" d={trace} />
+        </svg>
+      </span>
+    )
+  }
+  <span class="nom">{projet.data.nom}</span>
+</a>
+
+<style>
+  .lettre {
+    position: relative;
+    display: block;
+    color: var(--vert);
+    text-decoration: none;
+  }
+
+  .forme,
+  .contour {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ouverture,
+  .contour {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* L'image occupe la lettre jusqu'à la barre du bas, qui reste verte. */
+  .ouverture :global(picture) {
+    position: absolute;
+    inset: 0 0 calc(40 / 180 * 100%);
+    overflow: hidden;
+    background: var(--blanc);
+  }
+
+  .ouverture :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .ouverture :global(picture),
+  .contour {
+    clip-path: inset(100% 0 0);
+    transition: clip-path 320ms cubic-bezier(0.3, 0, 0.1, 1);
+  }
+
+  .lettre:is(:hover, :focus-visible) .ouverture :global(picture),
+  .lettre:is(:hover, :focus-visible) .contour {
+    clip-path: inset(0);
+  }
+
+  .nom {
+    position: absolute;
+    inset: auto calc(4 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u));
+    color: var(--blanc);
+    font: 700 calc(13.5 * var(--u)) / 1 var(--titres);
+    text-decoration: underline transparent;
+    text-decoration-thickness: calc(0.8 * var(--u));
+    text-underline-offset: 0.12em;
+  }
+
+  .lettre:is(:hover, :focus-visible) .nom {
+    text-decoration-color: currentColor;
+  }
+
+  /* Sur un écran tactile, rien ne survole : l'image n'est pas téléchargée. */
+  @media not all and (any-hover: hover) {
+    .ouverture {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ouverture :global(picture),
+    .contour {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,129 @@
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/polices/barlow-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/polices/barlow-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/polices/barlow-condensed-latin-700-normal.woff2') format('woff2');
+}
+
+:root {
+  --vert: #22392f;
+  --blanc: #eef1ec;
+  --vert-sourd: #4f6b5c;
+  --roseau: #c5d1c6;
+
+  --texte: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --titres: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+
+  --marge: clamp(1rem, 1.7vw, 2rem);
+  --section: clamp(5rem, 11vw, 10rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  background: var(--blanc);
+  color: var(--vert);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font: 400 1.125rem / 1.5 var(--texte);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--titres);
+  font-weight: 700;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+p {
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+
+img,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.page {
+  padding-inline: var(--marge);
+}
+
+/* La page reprend les colonnes du mot : R, E, E, D. */
+.colonnes {
+  display: grid;
+  row-gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .colonnes {
+    grid-template-columns:
+      [r] minmax(0, 104fr) minmax(0, 11fr)
+      [e1] minmax(0, 80fr) minmax(0, 14fr)
+      [e2] minmax(0, 80fr) minmax(0, 14fr)
+      [d] minmax(0, 100fr) [fin];
+  }
+}
+
+.hors-ecran {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

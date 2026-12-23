@@ -1,0 +1,75 @@
+---
+// Le R plein, dans lequel le masque découpe le roseau.
+---
+
+<svg class="r" viewBox="0 0 104 180" aria-hidden="true" focusable="false">
+  <mask id="roseau" maskUnits="userSpaceOnUse" x="-10" y="-10" width="124" height="200">
+    <rect x="-10" y="-10" width="124" height="200" fill="#fff"></rect>
+    <path
+      class="tige"
+      pathLength="1"
+      d="M37 186 Q37 128 46 96 Q54 70 60 40"
+      fill="none"
+      stroke="#000"
+      stroke-width="8"
+      stroke-linecap="round"></path>
+    <path class="feuille gauche" d="M50 84 Q30 64 14 66 Q26 80 48 92 Z" fill="#000"></path>
+    <path class="feuille droite" d="M56 66 Q80 52 92 58 Q78 70 56 74 Z" fill="#000"></path>
+    <g class="epi">
+      <ellipse cx="61" cy="30" rx="6" ry="16" fill="#000" transform="rotate(8 61 30)"></ellipse>
+    </g>
+  </mask>
+  <path
+    mask="url(#roseau)"
+    fill="currentColor"
+    d="M0 180 L0 0 L56 0 Q100 0 100 50 Q100 86 70 96 L104 180 L64 180 L36 104 L36 180 Z"></path>
+</svg>
+
+<style>
+  .r {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Sans animation, le roseau est déjà poussé. */
+  @media (prefers-reduced-motion: no-preference) {
+    .tige {
+      stroke-dasharray: 1 2;
+      animation: tige 460ms cubic-bezier(0.3, 0, 0.2, 1) 80ms backwards;
+    }
+
+    .feuille,
+    .epi {
+      transform-box: fill-box;
+      animation: pousse 260ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+    }
+
+    .gauche {
+      transform-origin: 100% 85%;
+      animation-delay: 380ms;
+    }
+
+    .droite {
+      transform-origin: 0% 80%;
+      animation-delay: 460ms;
+    }
+
+    .epi {
+      transform-origin: 45% 100%;
+      animation-delay: 620ms;
+    }
+  }
+
+  @keyframes tige {
+    from {
+      stroke-dashoffset: 1.05;
+    }
+  }
+
+  @keyframes pousse {
+    from {
+      transform: scale(0);
+    }
+  }
+</style>

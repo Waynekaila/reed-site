@@ -62,7 +62,9 @@ Prenez une photo en hauteur, d’au moins 800 pixels de large, avec le visage au
 
 6. Cliquez sur **Commit changes**.
 
-Les images s’affichent dans l’ordre de leurs noms : `1-atelier.jpg` passe avant `2-essai.jpg`. La première image en hauteur apparaît aussi dans la lettre du projet, sur l’accueil. S’il n’y en a pas, c’est la première image. Le champ `cadrage` choisit alors la partie visible : `gauche`, `centre` ou `droite`.
+Les images s’affichent dans l’ordre de leurs noms : `1-atelier.jpg` passe avant `2-essai.jpg`. L’accueil montre la première. Si le projet a des images en hauteur, comme des écrans de téléphone, l’accueil montre les quatre premières d’entre elles. Le champ `legende` ajoute une phrase courte sous les images.
+
+Le motoculteur est montré par un dessin. Dès que vous ajoutez une image dans son dossier, elle remplace ce dessin légendé.
 
 ## Ajouter un projet
 
@@ -88,7 +90,7 @@ Les images s’affichent dans l’ordre de leurs noms : `1-atelier.jpg` passe av
 
 5. Cliquez sur **Commit changes**, puis encore sur **Commit changes**.
 
-Le mot REED a trois lettres pour les projets : E, E et D. Au-delà de trois projets, elles montrent les trois fiches marquées `vedette: true`. Pour changer un projet sur l’accueil, mettez `vedette: false` sur l’ancien et `vedette: true` sur le nouveau.
+Le haut de l’accueil montre trois projets. Au-delà de trois, il montre les fiches marquées `vedette: true`. Pour changer un projet sur l’accueil, mettez `vedette: false` sur l’ancien et `vedette: true` sur le nouveau. Un nouveau projet a un fond de couleur unie tant qu’aucune scène n’est dessinée pour lui.
 
 ## Changer l’e-mail, le WhatsApp ou la présentation
 

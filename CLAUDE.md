@@ -14,13 +14,14 @@ Site statique en Astro et TypeScript, hébergé sur Vercel. Tout est en françai
 
 ## Design
 
-- Le mot REED est l’entrée du site : le R porte le roseau, E, E et D mènent à trois projets. Le reste est calme.
-- Ne pas redessiner ni arrondir les tracés du logo (`src/lib/lettres.ts`, `src/assets/logo/`).
-- Quatre couleurs, dans `src/styles/global.css` : `#22392F`, `#EEF1EC`, `#4F6B5C`, `#C5D1C6`. Les autres viennent des images.
-- Barlow Condensed 700 pour les titres, Barlow 400 et 600 pour le texte.
-- La classe `.colonnes` reprend les colonnes du mot : R, E, E, D.
-- Chaque projet porte un cartouche à filets fins, comme sur un plan.
+- L’accueil s’ouvre sur trois scènes dessinées, une par projet : une quincaillerie, un champ, une table d’étude. Le même sol brun passe sous les trois. Le reste est calme.
+- Le logo reste à sa taille normale, dans l’en-tête et le pied de page. Pas de très grand mot REED. Ne pas redessiner ses tracés (`src/assets/logo/`).
+- Les scènes sont dans `src/components/scenes/`, reliées aux projets dans `src/components/Scene.astro`. Leur repère fait 480 × 350, le sol est à y = 350, les contours sont en `#22392F`.
+- Couleurs dans `src/styles/global.css`, et le fond de chaque projet dans `src/lib/couleurs.ts`.
+- Alegreya Sans : 800 pour les titres, 500 pour les phrases fortes, 400 pour le texte.
+- Un dessin doit se voir comme un dessin. Celui du motoculteur porte la mention « Dessin de principe ».
 - À éviter : cartes arrondies avec ombre, dégradés, étiquettes en capitales, numéros 01 02 03, fondus au défilement, emojis, images de banque ou générées.
+- Seule animation : une scène réagit quand on la survole ou qu’on l’atteint au clavier.
 - Ni JavaScript inutile, ni script externe, ni cookie, ni formulaire. Premier écran sous 300 Ko.
 
 ## Contenus
@@ -28,7 +29,7 @@ Site statique en Astro et TypeScript, hébergé sur Vercel. Tout est en françai
 - `src/content/reed/reed.md` : signature, principe, définition, e-mail, WhatsApp, LinkedIn.
 - `src/content/equipe/` : un fichier par personne. Une photo du même nom s’affiche toute seule (`ligth-ngalula.md`, `ligth-ngalula.jpg`).
 - `src/content/projets/` : un dossier par projet, avec `index.md` et ses images, affichées dans l’ordre de leurs noms.
-- Au-delà de trois projets, les lettres prennent les trois fiches marquées `vedette: true`.
+- Au-delà de trois projets, l’accueil met en scène les trois fiches marquées `vedette: true`.
 - Le schéma des fiches est dans `src/content.config.ts`.
 
 ## Partage
@@ -38,4 +39,4 @@ Site statique en Astro et TypeScript, hébergé sur Vercel. Tout est en françai
 
 ## Étape en cours
 
-Étape 3 sur 4 : partage, plan du site, accessibilité, vitesse et `README.md`. Ensuite : la mise en ligne.
+Refonte du style, avec des images pour chaque projet. Ensuite : la mise en ligne.

@@ -125,6 +125,10 @@ const projetsDe = ({ data }: CollectionEntry<'equipe'>) =>
   }
 
   @media (min-width: 1024px) {
+    .membres {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
     .photo :global(.portrait) {
       aspect-ratio: 1;
     }

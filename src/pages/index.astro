@@ -4,37 +4,26 @@ import Page from '../layouts/Page.astro';
 import MotReed from '../components/MotReed.astro';
 import Navigation from '../components/Navigation.astro';
 import ProjetAccueil from '../components/ProjetAccueil.astro';
-import Portrait from '../components/Portrait.astro';
-import { lireEquipe, lireProjets, lireReed, projetsDesLettres } from '../lib/contenus';
+import Equipe from '../components/Equipe.astro';
+import Principe from '../components/Principe.astro';
+import Bandeau from '../components/Bandeau.astro';
+import { adresseDe, lireProjets, lireReed, projetsDesLettres } from '../lib/contenus';
 
 const reed = await lireReed();
 const projets = await lireProjets();
-const equipe = await lireEquipe();
 const { Content: Definition } = await render(reed);
 
-const fondateurs = await Promise.all(
-  equipe
-    .filter(({ data }) => data.fondateur)
-    .map(async (personne) => ({ personne, Texte: (await render(personne)).Content })),
-);
-const membres = equipe.filter(({ data }) => !data.fondateur);
-
-const nomsDesProjets = (ids: { id: string }[] = []) =>
-  ids.map(({ id }) => projets.find((p) => p.id === id)?.data.nom).filter(Boolean).join(', ');
-
-const { email, linkedin, signature, principe } = reed.data;
-const ecrire = email
-  ? { href: `mailto:${email}?subject=${encodeURIComponent('Un problème à soumettre à REED')}`, texte: 'Nous écrire' }
-  : { href: linkedin, texte: 'Nous écrire sur LinkedIn' };
+const { signature } = reed.data;
 ---
 
 <Page
+  accueil
   titre={`REED, ${signature}`}
   description="REED est une structure d’innovation et de développement technologique, à Kinshasa. Des problèmes réels, des solutions concrètes."
 >
   <header class="page entree">
     <h1 class="hors-ecran">REED</h1>
-    <MotReed projets={projetsDesLettres(projets)} lien={(projet) => `#${projet.id}`} />
+    <MotReed projets={projetsDesLettres(projets)} lien={adresseDe} />
     <Navigation />
   </header>
 
@@ -44,9 +33,7 @@ const ecrire = email
       <div class="definition"><Definition /></div>
     </section>
 
-    <section class="page principe" aria-label="Notre principe">
-      <p><span>{principe[0]}</span> <span>{principe[1]}</span></p>
-    </section>
+    <Principe />
 
     <section id="projets" class="page">
       <h2>Projets</h2>
@@ -55,54 +42,10 @@ const ecrire = email
 
     <section id="equipe" class="page equipe">
       <h2>Équipe</h2>
-      {
-        fondateurs.map(({ personne, Texte }) => (
-          <article class="colonnes fondateur">
-            <div class="photo">
-              <Portrait personne={personne} sizes="(min-width: 640px) 50vw, 92vw" />
-            </div>
-            <div class="bio">
-              <div>
-                <h3>{personne.data.nom}</h3>
-                <p class="role">{personne.data.role}</p>
-              </div>
-              <div>
-                <Texte />
-                {personne.data.linkedin && (
-                  <p class="lien">
-                    <a href={personne.data.linkedin}>LinkedIn de {personne.data.nom}</a>
-                  </p>
-                )}
-              </div>
-            </div>
-          </article>
-        ))
-      }
-      <ul class="membres">
-        {
-          membres.map((personne) => (
-            <li>
-              <Portrait personne={personne} sizes="(min-width: 640px) 24vw, 30vw" />
-              <h3>{personne.data.nom}</h3>
-              <p class="role">{personne.data.role}</p>
-              {personne.data.projets && <p>{nomsDesProjets(personne.data.projets)}</p>}
-              {personne.data.linkedin && (
-                <p>
-                  <a href={personne.data.linkedin} aria-label={`LinkedIn de ${personne.data.nom}`}>
-                    LinkedIn
-                  </a>
-                </p>
-              )}
-            </li>
-          ))
-        }
-      </ul>
+      <Equipe />
     </section>
 
-    <section id="contact" class="page bandeau">
-      <h2>Un problème concret à nous montrer ?</h2>
-      <a href={ecrire.href}>{ecrire.texte}</a>
-    </section>
+    <Bandeau />
   </main>
 </Page>
 
@@ -132,20 +75,6 @@ const ecrire = email
     max-width: 46ch;
   }
 
-  .principe {
-    padding-block: var(--section);
-  }
-
-  .principe p {
-    max-width: none;
-    font: 700 calc((100vw - 2 * var(--marge)) / 9.05) / 0.95 var(--titres);
-  }
-
-  .principe span {
-    display: block;
-    white-space: nowrap;
-  }
-
   h2 {
     margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
     font-size: clamp(2rem, 3vw, 3rem);
@@ -155,108 +84,13 @@ const ecrire = email
     padding-block: clamp(2rem, 5vw, 5rem) var(--section);
   }
 
-  .fondateur h3 {
-    font-size: clamp(2.75rem, 6.6vw, 7.5rem);
-    line-height: 0.92;
-  }
-
-  .role {
-    color: var(--vert-sourd);
-  }
-
-  .fondateur .role {
-    margin-top: 0.6rem;
-  }
-
-  .bio {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.5rem;
-  }
-
-  .lien {
-    margin-top: 1rem;
-  }
-
-  .membres {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem 0.875rem;
-    align-items: start;
-    margin-top: clamp(3rem, 5vw, 5rem);
-    line-height: 1.35;
-  }
-
-  .membres h3 {
-    margin-block: 0.9rem 0.35rem;
-    font-size: clamp(1.375rem, 2.4vw, 2.25rem);
-  }
-
-  .bandeau {
-    padding-block: clamp(3.5rem, 7vw, 7rem);
-    background: var(--vert);
-    color: var(--blanc);
-  }
-
-  .bandeau h2 {
-    max-width: 14em;
-    font-size: clamp(2.75rem, 6.5vw, 7rem);
-    line-height: 0.95;
-  }
-
-  .bandeau a {
-    display: inline-block;
-    padding: 0.85rem 1.4rem;
-    background: var(--blanc);
-    color: var(--vert);
-    font-weight: 600;
-    text-decoration-color: transparent;
-  }
-
-  .bandeau a:hover {
-    text-decoration-color: currentColor;
-  }
-
-  .bandeau a:focus-visible {
-    outline-color: var(--blanc);
-  }
-
-  @media (max-width: 639px) {
-    .membres {
-      font-size: 1rem;
-    }
-  }
-
   @media (min-width: 640px) {
-    .signature,
-    .photo {
+    .signature {
       grid-column: r;
     }
 
     .definition {
       grid-column: e1 / fin;
-    }
-
-    .photo {
-      grid-column: r / e2;
-      margin-right: calc(14 / 403 * 100vw);
-    }
-
-    .bio {
-      grid-column: e2 / fin;
-    }
-
-    /* Les membres commencent sous le premier E du mot. */
-    .membres {
-      margin-left: calc(115 / 403 * 100%);
-      gap: 3rem calc(14 / 403 * 100vw);
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .fondateur .photo :global(.portrait) {
-      aspect-ratio: 1;
     }
   }
 </style>

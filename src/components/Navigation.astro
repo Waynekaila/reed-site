@@ -1,21 +1,26 @@
 ---
 const liens = [
-  { texte: 'Projets', href: '/#projets' },
-  { texte: 'Équipe', href: '/#equipe' },
-  { texte: 'Contact', href: '/#contact' },
+  { texte: 'Projets', href: '/projets/' },
+  { texte: 'Équipe', href: '/equipe/' },
+  { texte: 'À propos', href: '/a-propos/' },
+  { texte: 'Contact', href: '/contact/' },
 ];
+const ici = `${Astro.url.pathname.replace(/\/$/, '')}/`;
+const etat = (href: string) =>
+  ici === href ? 'page' : ici.startsWith(href) ? 'true' : undefined;
 ---
 
 <nav aria-label="Navigation principale">
   <ul>
-    {liens.map(({ texte, href }) => <li><a href={href}>{texte}</a></li>)}
+    {liens.map(({ texte, href }) => <li><a href={href} aria-current={etat(href)}>{texte}</a></li>)}
   </ul>
 </nav>
 
 <style>
   ul {
     display: flex;
-    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    flex-wrap: wrap;
+    gap: 0 clamp(0.5rem, 2.5vw, 2.5rem);
     margin-left: -0.25rem;
   }
 
@@ -23,10 +28,12 @@ const liens = [
     display: block;
     padding: 0.75rem 0.25rem;
     font-weight: 600;
+    white-space: nowrap;
     text-decoration-color: transparent;
   }
 
-  a:hover {
+  a:hover,
+  a[aria-current] {
     text-decoration-color: currentColor;
   }
 </style>

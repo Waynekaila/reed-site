@@ -1,0 +1,25 @@
+---
+import { lireReed } from '../lib/contenus';
+
+const { principe } = (await lireReed()).data;
+---
+
+<section class="page" aria-label="Notre principe">
+  <p><span>{principe[0]}</span> <span>{principe[1]}</span></p>
+</section>
+
+<style>
+  section {
+    padding-block: var(--section);
+  }
+
+  p {
+    max-width: none;
+    font: 700 calc((100vw - 2 * var(--marge)) / 9.05) / 0.95 var(--titres);
+  }
+
+  span {
+    display: block;
+    white-space: nowrap;
+  }
+</style>

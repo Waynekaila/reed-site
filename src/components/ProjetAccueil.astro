@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Cartouche from './Cartouche.astro';
-import { imagesDe } from '../lib/contenus';
+import { adresseDe, imagesDe } from '../lib/contenus';
 
 interface Props {
   projet: CollectionEntry<'projets'>;
@@ -25,7 +25,8 @@ const champs = [
 <article id={projet.id} class:list={['colonnes', { image }]}>
   <header>
     <h3>{data.nom}</h3>
-    <p>{data.nature}</p>
+    <p class="discret">{data.nature}</p>
+    <p><a href={adresseDe(projet)} aria-label={`Voir le projet ${data.nom}`}>Voir le projet</a></p>
   </header>
   <div class="probleme">
     <h4>Le problème</h4>
@@ -83,7 +84,6 @@ const champs = [
 
   header p {
     margin-top: 0.6rem;
-    color: var(--vert-sourd);
   }
 
   h4 {

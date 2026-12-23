@@ -13,6 +13,7 @@ const whatsapp = data.whatsapp?.replace(/\D/g, '');
     {data.email && <li><a href={`mailto:${data.email}`}>{data.email}</a></li>}
     {whatsapp && <li><a href={`https://wa.me/${whatsapp}`}>WhatsApp</a></li>}
     <li><a href={data.linkedin}>LinkedIn</a></li>
+    <li><a href="/mentions-legales/">Mentions légales</a></li>
   </ul>
 </footer>
 
@@ -22,6 +23,7 @@ const whatsapp = data.whatsapp?.replace(/\D/g, '');
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 2rem;
+    margin-top: auto;
     padding-block: 1.75rem;
   }
 

@@ -1,0 +1,29 @@
+---
+import { lettres, type NomLettre } from '../lib/lettres';
+
+interface Props {
+  lettre: NomLettre;
+  /** Identifiant du projet : relie cette lettre à celle de l'accueil pendant la transition. */
+  projet?: string;
+}
+
+const { lettre, projet } = Astro.props;
+const { largeur, trace } = lettres[lettre];
+---
+
+<svg
+  viewBox={`0 0 ${largeur} 180`}
+  aria-hidden="true"
+  focusable="false"
+  style={projet && `view-transition-name: lettre-${projet}`}
+>
+  <path fill="currentColor" d={trace}></path>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

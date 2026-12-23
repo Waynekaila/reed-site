@@ -33,5 +33,4 @@ Site statique en Astro et TypeScript, hébergé sur Vercel. Tout est en françai
 
 ## Étape en cours
 
-Étape 1 sur 4 : socle et accueil. Ensuite : les autres pages, les finitions, la mise en ligne.
-En attendant les fiches projet, les lettres mènent aux projets de la page d’accueil.
+Étape 2 sur 4 : les autres pages. Ensuite : les finitions, puis la mise en ligne.

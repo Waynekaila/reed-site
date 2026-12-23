@@ -1,0 +1,264 @@
+---
+import { render } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import Cartouche from '../../components/Cartouche.astro';
+import Lettre from '../../components/Lettre.astro';
+import {
+  adresseDe,
+  imagesDe,
+  lettreDe,
+  lireEquipe,
+  lireProjets,
+} from '../../lib/contenus';
+
+export async function getStaticPaths() {
+  const projets = await lireProjets();
+  return projets.map((projet) => ({ params: { id: projet.id }, props: { projet, projets } }));
+}
+
+const { projet, projets } = Astro.props;
+const { data } = projet;
+const { Content } = await render(projet);
+const lettre = lettreDe(projets, projet.id);
+const [premiere, ...autres] = imagesDe(projet);
+
+const equipe = (await lireEquipe())
+  .filter((personne) => personne.data.projets?.some(({ id }) => id === projet.id))
+  .map((personne) => personne.data.nom)
+  .join(', ');
+
+const champs = [
+  { nom: 'Pour qui', valeur: data.pourQui },
+  { nom: 'Objectif', valeur: data.objectif },
+  { nom: 'Stade', valeur: data.stade },
+  { nom: 'Équipe', valeur: equipe },
+  { nom: 'Site', valeur: data.site && new URL(data.site).hostname, href: data.site },
+];
+---
+
+<Page titre={`${data.nom}, REED`} description={`${data.nature}. ${data.reponse}`}>
+  <article class:list={['page', { image: premiere }]}>
+    <div class="colonnes">
+      <div class="lettre">{lettre && <Lettre lettre={lettre} projet={projet.id} />}</div>
+      <header>
+        <h1>{data.nom}</h1>
+        <p class="nature">{data.nature}</p>
+        {data.accroche && <p class="accroche">{data.accroche}</p>}
+      </header>
+      <div class="textes">
+        <h2>Le problème</h2>
+        <p>{data.probleme}</p>
+        <h2>Notre réponse</h2>
+        <p>{data.reponse}</p>
+        {projet.body?.trim() && <Content />}
+      </div>
+      {!premiere && <div class="cartouche"><Cartouche champs={champs} /></div>}
+    </div>
+    {
+      premiere && (
+        <div class="planche">
+          <div class="cartouche">
+            <Cartouche champs={champs} />
+          </div>
+          <Picture
+            src={premiere.src}
+            alt={premiere.alt}
+            formats={['avif']}
+            fallbackFormat="webp"
+            widths={[400, 640, 960, 1280]}
+            sizes="97vw"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      )
+    }
+    {
+      autres.length > 0 && (
+        <div class="vues">
+          {autres.map(({ src, alt }) => (
+            <div style={`--forme: ${(src.width / src.height).toFixed(3)}; --max: ${src.width}px`}>
+              <Picture
+                src={src}
+                alt={alt}
+                formats={['avif']}
+                fallbackFormat="webp"
+                widths={[390, 780, 1280]}
+                sizes={src.height > src.width ? '(min-width: 640px) 25vw, 75vw' : '(min-width: 640px) 75vw, 92vw'}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
+      )
+    }
+  </article>
+
+  <nav class="page" aria-label="Autres projets">
+    <h2>Autres projets</h2>
+    <ul>
+      {
+        projets
+          .filter(({ id }) => id !== projet.id)
+          .map((autre) => (
+            <li>
+              <a href={adresseDe(autre)}>{autre.data.nom}</a>
+              <span class="discret">{autre.data.nature}</span>
+            </li>
+          ))
+      }
+    </ul>
+  </nav>
+</Page>
+
+<style>
+  article {
+    padding-block: clamp(1.5rem, 3vw, 3rem) var(--section);
+  }
+
+  .lettre {
+    width: 40%;
+  }
+
+  h1 {
+    font-size: clamp(3.5rem, 10.5vw, 11rem);
+    line-height: 0.86;
+  }
+
+  .nature {
+    margin-top: 1rem;
+    color: var(--vert-sourd);
+    font-size: 1.25rem;
+  }
+
+  .accroche {
+    margin-top: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .textes {
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  }
+
+  .textes h2 {
+    margin-bottom: 0.4rem;
+    font-size: 1.5rem;
+  }
+
+  .textes p + h2 {
+    margin-top: 1.75rem;
+  }
+
+  .planche {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .planche :global(img),
+  .vues :global(img) {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--roseau);
+  }
+
+  .vues {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  nav {
+    padding-block: 1.25rem clamp(3rem, 6vw, 6rem);
+  }
+
+  nav h2 {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--vert);
+    font-size: 1.5rem;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem clamp(2rem, 6vw, 6rem);
+    margin-top: 1.25rem;
+  }
+
+  nav a {
+    display: block;
+    font: 700 clamp(2rem, 4.2vw, 4.25rem) / 1 var(--titres);
+    text-decoration-color: transparent;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.12em;
+  }
+
+  nav a:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.05em;
+  }
+
+  @media (min-width: 640px) {
+    .colonnes {
+      grid-template-rows: auto 1fr;
+      row-gap: clamp(2rem, 4vw, 4rem);
+    }
+
+    .lettre {
+      grid-column: r;
+      grid-row: 1 / span 3;
+      width: 100%;
+      max-width: 22rem;
+    }
+
+    header,
+    .textes,
+    .colonnes .cartouche {
+      grid-column: e1 / fin;
+    }
+
+    .vues {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    /* Les images d'une rangée ont toutes la même hauteur. */
+    .vues div {
+      flex: var(--forme) 1 calc(var(--forme) * 14rem);
+      max-width: var(--max);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .textes {
+      grid-column: e1 / d;
+      padding-right: calc(14 / 403 * 100vw);
+    }
+
+    .colonnes .cartouche {
+      grid-column: d / fin;
+      align-self: end;
+    }
+
+    /* Avec une image, le cartouche se pose sur son coin bas droit. */
+    .planche {
+      margin-top: clamp(2.5rem, 5vw, 5rem);
+    }
+
+    .planche > :global(*) {
+      grid-area: 1 / 1;
+    }
+
+    .planche .cartouche {
+      z-index: 1;
+      align-self: end;
+      justify-self: end;
+      width: calc(100% * 100 / 403 + 0.75rem);
+      padding: 0.75rem 0 0 0.75rem;
+      background: var(--blanc);
+    }
+  }
+</style>

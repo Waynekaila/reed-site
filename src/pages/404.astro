@@ -1,0 +1,29 @@
+---
+import Page from '../layouts/Page.astro';
+---
+
+<Page titre="Page introuvable, REED" description="Cette page n’existe pas ou a changé d’adresse.">
+  <div class="page">
+    <h1 class="titre-page">Page introuvable</h1>
+    <p>Cette page n’existe pas ou a changé d’adresse.</p>
+    <p class="actions">
+      <a class="bouton" href="/">Aller à l’accueil</a>
+      <a href="/projets/">Voir les projets</a>
+    </p>
+  </div>
+</Page>
+
+<style>
+  .page {
+    padding-bottom: var(--section);
+    font-size: 1.25rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+  }
+</style>

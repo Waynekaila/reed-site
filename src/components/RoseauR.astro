@@ -1,8 +1,9 @@
 ---
-// Le R plein, dans lequel le masque découpe le roseau.
+// Le R plein, dans lequel le masque découpe le roseau. Il pousse au chargement si `anime`.
+const { anime = false } = Astro.props as { anime?: boolean };
 ---
 
-<svg class="r" viewBox="0 0 104 180" aria-hidden="true" focusable="false">
+<svg class:list={['r', { anime }]} viewBox="0 0 104 180" aria-hidden="true" focusable="false">
   <mask id="roseau" maskUnits="userSpaceOnUse" x="-10" y="-10" width="124" height="200">
     <rect x="-10" y="-10" width="124" height="200" fill="#fff"></rect>
     <path
@@ -34,28 +35,27 @@
 
   /* Sans animation, le roseau est déjà poussé. */
   @media (prefers-reduced-motion: no-preference) {
-    .tige {
+    .anime .tige {
       stroke-dasharray: 1 2;
       animation: tige 460ms cubic-bezier(0.3, 0, 0.2, 1) 80ms backwards;
     }
 
-    .feuille,
-    .epi {
+    .anime :is(.feuille, .epi) {
       transform-box: fill-box;
       animation: pousse 260ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
     }
 
-    .gauche {
+    .anime .gauche {
       transform-origin: 100% 85%;
       animation-delay: 380ms;
     }
 
-    .droite {
+    .anime .droite {
       transform-origin: 0% 80%;
       animation-delay: 460ms;
     }
 
-    .epi {
+    .anime .epi {
       transform-origin: 45% 100%;
       animation-delay: 620ms;
     }

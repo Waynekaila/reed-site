@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import type { NomLettre } from './lettres';
 
 type Fichiers = Record<string, ImageMetadata>;
 
@@ -40,6 +41,20 @@ export async function lireProjets() {
 export function projetsDesLettres(projets: CollectionEntry<'projets'>[]) {
   if (projets.length <= 3) return projets;
   return projets.filter((projet) => projet.data.vedette).slice(0, 3);
+}
+
+/** La lettre portée par un projet, s'il en a une. */
+export function lettreDe(projets: CollectionEntry<'projets'>[], id: string): NomLettre | undefined {
+  const rang = projetsDesLettres(projets).findIndex((projet) => projet.id === id);
+  return (['E', 'E', 'D'] as const)[rang];
+}
+
+export const adresseDe = (projet: { id: string }) => `/projets/${projet.id}/`;
+
+/** Un e-mail dont l'objet est déjà rempli. Sans e-mail, le profil LinkedIn. */
+export async function lienPourEcrire(objet: string) {
+  const { email, linkedin } = (await lireReed()).data;
+  return email ? `mailto:${email}?subject=${encodeURIComponent(objet)}` : linkedin;
 }
 
 /** La photo qui porte le même nom que la fiche, si elle existe. */

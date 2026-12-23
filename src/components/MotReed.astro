@@ -14,7 +14,7 @@ const { projets, lien } = Astro.props;
 <div class="cadre">
   <div class="mot">
     <div class="ligne">
-      <div class="r"><RoseauR /></div>
+      <div class="r"><RoseauR anime /></div>
       {projets.slice(0, 1).map((projet) => <LettreProjet lettre="E" projet={projet} href={lien(projet)} />)}
     </div>
     <div class="ligne">

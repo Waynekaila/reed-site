@@ -16,7 +16,7 @@ const image = imageDeLettre(projet);
 const decoupe = `decoupe-${projet.id}`;
 ---
 
-<a class="lettre" href={href} style={`--l: ${largeur}`}>
+<a class="lettre" href={href} style={`--l: ${largeur}; view-transition-name: lettre-${projet.id}`}>
   <svg class="forme" viewBox={`0 0 ${largeur} 180`} aria-hidden="true" focusable="false">
     <path fill="currentColor" d={trace}></path>
   </svg>

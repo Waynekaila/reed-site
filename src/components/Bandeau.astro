@@ -1,0 +1,26 @@
+---
+import { lienPourEcrire, lireReed } from '../lib/contenus';
+
+const { email } = (await lireReed()).data;
+const href = await lienPourEcrire('Un problème à soumettre à REED');
+---
+
+<section id="contact" class="page">
+  <h2>Un problème concret à nous montrer ?</h2>
+  <a class="bouton clair" href={href}>{email ? 'Nous écrire' : 'Nous écrire sur LinkedIn'}</a>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(3.5rem, 7vw, 7rem);
+    background: var(--vert);
+    color: var(--blanc);
+  }
+
+  h2 {
+    max-width: 14em;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    font-size: clamp(2.75rem, 6.5vw, 7rem);
+    line-height: 0.95;
+  }
+</style>

@@ -2,14 +2,18 @@
 import '../styles/global.css';
 import barlow400 from '../assets/polices/barlow-latin-400-normal.woff2?url';
 import condensed700 from '../assets/polices/barlow-condensed-latin-700-normal.woff2?url';
+import Navigation from '../components/Navigation.astro';
+import logo from '../assets/logo/reed-logo.svg?raw';
 import PiedDePage from '../components/PiedDePage.astro';
 
 interface Props {
   titre: string;
   description: string;
+  /** L'accueil ouvre sur le mot REED et place lui-même son menu. */
+  accueil?: boolean;
 }
 
-const { titre, description } = Astro.props;
+const { titre, description, accueil = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -26,12 +30,46 @@ const { titre, description } = Astro.props;
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
-    <slot />
+    {
+      accueil ? (
+        <slot />
+      ) : (
+        <>
+          <header class="page entete">
+            <a href="/" aria-label="REED, accueil" set:html={logo} />
+            <Navigation />
+          </header>
+          <main id="contenu" tabindex="-1">
+            <slot />
+          </main>
+        </>
+      )
+    }
     <PiedDePage />
   </body>
 </html>
 
 <style>
+  .entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 2rem;
+    padding-block: 0.75rem;
+  }
+
+  .entete a :global(svg) {
+    display: block;
+    width: auto;
+    height: 3rem;
+    margin-left: -0.15rem;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
   .evitement {
     position: absolute;
     z-index: 2;

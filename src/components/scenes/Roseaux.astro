@@ -1,0 +1,29 @@
+---
+// Une rive de roseaux. Chaque roseau reprend le dessin du logo.
+const roseaux = Array.from({ length: 26 }, (_, i) => ({
+  x: 20 + i * 57 + ((i * 37) % 31),
+  taille: 0.72 + ((i * 53) % 47) / 100,
+  sens: (i * 7) % 3 === 0 ? -1 : 1,
+}));
+---
+
+<svg viewBox="0 0 1500 215" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  {
+    roseaux.map(({ x, taille, sens }) => (
+      <g transform={`translate(${x} 217) scale(${taille * sens} ${taille}) translate(-37 -186)`} fill="currentColor">
+        <path d="M37 186Q37 128 46 96Q54 70 60 40" fill="none" stroke="currentColor" stroke-width="7" />
+        <path d="M50 84Q30 64 14 66Q26 80 48 92Z" />
+        <path d="M56 66Q80 52 92 58Q78 70 56 74Z" />
+        <ellipse cx="61" cy="30" rx="6" ry="16" transform="rotate(8 61 30)" />
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: clamp(8rem, 15vw, 14rem);
+  }
+</style>

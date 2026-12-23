@@ -1,26 +1,31 @@
 ---
+import Roseaux from './scenes/Roseaux.astro';
 import { lienPourEcrire, lireReed } from '../lib/contenus';
 
 const { email } = (await lireReed()).data;
 const href = await lienPourEcrire('Un problème à soumettre à REED');
 ---
 
-<section id="contact" class="page">
-  <h2>Un problème concret à nous montrer ?</h2>
-  <a class="bouton clair" href={href}>{email ? 'Nous écrire' : 'Nous écrire sur LinkedIn'}</a>
+<section id="contact">
+  <div class="page">
+    <h2>Un problème concret à nous montrer ?</h2>
+    <a class="bouton" href={href}>{email ? 'Nous écrire' : 'Nous écrire sur LinkedIn'}</a>
+  </div>
+  <Roseaux />
 </section>
 
 <style>
   section {
-    padding-block: clamp(3.5rem, 7vw, 7rem);
-    background: var(--vert);
-    color: var(--blanc);
+    background: var(--ciel);
+  }
+
+  .page {
+    padding-top: clamp(3.5rem, 7vw, 7rem);
   }
 
   h2 {
-    max-width: 14em;
-    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-    font-size: clamp(2.75rem, 6.5vw, 7rem);
-    line-height: 0.95;
+    max-width: 13em;
+    margin-bottom: 1.75rem;
+    font-size: clamp(2.5rem, 5.2vw, 5.5rem);
   }
 </style>

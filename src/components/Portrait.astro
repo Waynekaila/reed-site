@@ -21,39 +21,59 @@ const photo = photoDe(personne.id);
         alt={`Portrait de ${nom}`}
         formats={['avif']}
         fallbackFormat="webp"
-        widths={[240, 480, 800]}
+        widths={[200, 400, 640]}
         sizes={sizes}
         loading="lazy"
         decoding="async"
       />
     ) : (
-      <span aria-hidden="true">{initiales(nom)}</span>
+      <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <path d="M0 146Q50 138 100 146T200 146V200H0Z" fill="#5A3A26" />
+        <text x="100" y="147" text-anchor="middle" font-size="98" font-weight="800" fill="#22392F">
+          {initiales(nom)}
+        </text>
+      </svg>
     )
   }
 </div>
 
 <style>
   .portrait {
-    container-type: inline-size;
-    position: relative;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1;
     overflow: hidden;
-    background: var(--vert);
-    color: var(--blanc);
+    border-radius: 50%;
+    background: var(--ciel);
   }
 
+  .portrait:has(:global(img)) {
+    border: clamp(5px, 0.5vw, 8px) solid var(--ciel);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  text {
+    letter-spacing: -0.03em;
+  }
+
+  /* Des photos prises dans des lumières différentes vont ensemble en noir et blanc. */
   .portrait :global(img) {
-    position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 25%;
+    filter: grayscale(1);
+    transition: filter 300ms;
   }
 
-  span {
-    position: absolute;
-    bottom: 6cqw;
-    left: 7cqw;
-    font: 700 42cqw / 0.76 var(--titres);
+  .portrait :global(picture) {
+    height: 100%;
+  }
+
+  :global(li:hover) .portrait :global(img) {
+    filter: none;
   }
 </style>

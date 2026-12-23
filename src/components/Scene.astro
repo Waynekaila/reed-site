@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SceneNhill from './scenes/SceneNhill.astro';
+import SceneMotoculteur from './scenes/SceneMotoculteur.astro';
+import SceneElikya from './scenes/SceneElikya.astro';
+
+interface Props {
+  projet: CollectionEntry<'projets'>;
+}
+
+const { id } = Astro.props.projet;
+// Un projet sans scène montre seulement sa couleur.
+const scenes: Record<string, typeof SceneNhill> = {
+  nhill: SceneNhill,
+  'motoculteur-electrique': SceneMotoculteur,
+  elikya: SceneElikya,
+};
+const Dessin = scenes[id];
+---
+
+<div class="scene" style={`view-transition-name: scene-${id}`}>{Dessin && <Dessin />}</div>
+
+<style>
+  .scene {
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .scene :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

@@ -5,14 +5,14 @@ import { lireReed } from '../lib/contenus';
 const { email, linkedin } = (await lireReed()).data;
 ---
 
-<Page titre="Mentions légales, REED" description="Éditeur, contact et hébergeur du site de REED.">
+<Page partage="mentions-legales" titre="Mentions légales, REED" description="Éditeur, contact et hébergeur du site de REED.">
   <div class="page">
     <h1 class="titre-page">Mentions légales</h1>
-    <section class="colonnes">
+    <section>
       <h2>Éditeur</h2>
       <p>Wayne Tshingi Kaila, pour REED, Kinshasa.</p>
     </section>
-    <section class="colonnes">
+    <section>
       <h2>Contact</h2>
       <p>
         {
@@ -24,11 +24,11 @@ const { email, linkedin } = (await lireReed()).data;
         }
       </p>
     </section>
-    <section class="colonnes">
+    <section>
       <h2>Hébergeur</h2>
       <p>Vercel Inc.</p>
     </section>
-    <section class="colonnes">
+    <section>
       <h2>Cookies</h2>
       <p>Ce site ne dépose aucun cookie.</p>
     </section>
@@ -40,27 +40,21 @@ const { email, linkedin } = (await lireReed()).data;
     padding-bottom: var(--section);
   }
 
-  h1 {
-    font-size: clamp(3rem, 8vw, 8rem);
-  }
-
   section {
-    row-gap: 0.4rem;
-    padding-block: 1.25rem;
+    display: grid;
+    gap: 0.3rem 3rem;
+    align-items: baseline;
+    padding-block: 1.1rem;
     border-top: 1px solid var(--roseau);
   }
 
   h2 {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
   }
 
   @media (min-width: 640px) {
-    h2 {
-      grid-column: r;
-    }
-
-    p {
-      grid-column: e1 / fin;
+    section {
+      grid-template-columns: 1fr 2fr;
     }
   }
 </style>

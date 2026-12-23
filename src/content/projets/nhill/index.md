@@ -8,7 +8,10 @@ reponse: Chaque vente porte le nom du caissier, le stock bouge avec chaque vente
 pourQui: Dépôts, pharmacies, quincailleries, boutiques et PME
 stade: En lancement
 site: https://nhill.online
-cadrage: droite
+legende: Écrans de l’application, avec des données de démonstration.
 descriptions:
-  pos-panier.webp: Caisse de Nhill, avec les produits d’une quincaillerie de démonstration et le panier en cours.
+  1-panier.webp: Caisse de Nhill, avec les produits d’une quincaillerie de démonstration et le panier en cours.
+  2-monnaie.webp: Vente enregistrée dans Nhill, avec la monnaie à rendre au client.
+  3-session.webp: Session de caisse dans Nhill, avec les ventes de la journée.
+  4-stock.webp: Niveaux de stock dans Nhill, produit par produit.
 ---

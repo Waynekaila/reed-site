@@ -1,6 +1,5 @@
 import type { ImageMetadata } from 'astro';
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import type { NomLettre } from './lettres';
 
 type Fichiers = Record<string, ImageMetadata>;
 
@@ -37,16 +36,10 @@ export async function lireProjets() {
   );
 }
 
-/** Les trois projets portés par les lettres E, E et D. */
-export function projetsDesLettres(projets: CollectionEntry<'projets'>[]) {
+/** Les trois projets montrés en scène en haut de l'accueil. */
+export function projetsEnVedette(projets: CollectionEntry<'projets'>[]) {
   if (projets.length <= 3) return projets;
   return projets.filter((projet) => projet.data.vedette).slice(0, 3);
-}
-
-/** La lettre portée par un projet, s'il en a une. */
-export function lettreDe(projets: CollectionEntry<'projets'>[], id: string): NomLettre | undefined {
-  const rang = projetsDesLettres(projets).findIndex((projet) => projet.id === id);
-  return (['E', 'E', 'D'] as const)[rang];
 }
 
 export const adresseDe = (projet: { id: string }) => `/projets/${projet.id}/`;
@@ -76,15 +69,10 @@ export function imagesDe(projet: CollectionEntry<'projets'>) {
     }));
 }
 
-/** Une lettre est haute et étroite : une image en hauteur y tient mieux. */
-export function imageDeLettre(projet: CollectionEntry<'projets'>) {
-  const toutes = imagesDe(projet);
-  return toutes.find(({ src }) => src.height > src.width) ?? toutes[0];
-}
-
-export const initiales = (nom: string) =>
-  nom
-    .split(/[\s-]+/)
-    .filter(Boolean)
-    .map((mot) => mot[0]!.toUpperCase())
+/** La première lettre du prénom et celle du dernier nom. */
+export const initiales = (nom: string) => {
+  const mots = nom.split(/\s+/).filter(Boolean);
+  return [mots[0], mots.length > 1 ? mots.at(-1) : undefined]
+    .map((mot) => mot?.[0]?.toUpperCase() ?? '')
     .join('');
+};

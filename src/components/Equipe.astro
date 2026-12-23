@@ -1,59 +1,48 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
 import Portrait from './Portrait.astro';
-import { adresseDe, lireEquipe, lireProjets } from '../lib/contenus';
+import { lireEquipe } from '../lib/contenus';
 
 interface Props {
-  /** Niveau de titre des noms : h3 sur l'accueil, h2 sur la page Équipe. */
-  titre?: 'h2' | 'h3';
+  /** La page Équipe présente le fondateur à part, avec son parcours. */
+  detail?: boolean;
 }
 
-const { titre: Nom = 'h3' } = Astro.props;
+const { detail = false } = Astro.props;
 const equipe = await lireEquipe();
-const projets = await lireProjets();
-
-const fondateurs = await Promise.all(
+const Nom = detail ? 'h2' : 'h3';
+const presentes = await Promise.all(
   equipe
-    .filter(({ data }) => data.fondateur)
+    .filter(({ data }) => detail && data.fondateur)
     .map(async (personne) => ({ personne, Texte: (await render(personne)).Content })),
 );
-const membres = equipe.filter(({ data }) => !data.fondateur);
-
-const projetsDe = ({ data }: CollectionEntry<'equipe'>) =>
-  projets.filter((projet) => data.projets?.some(({ id }) => id === projet.id));
+const rang = equipe.filter(({ data }) => !(detail && data.fondateur));
 ---
 
 {
-  fondateurs.map(({ personne, Texte }) => (
-    <article class="colonnes fondateur">
-      <div class="photo">
-        <Portrait personne={personne} sizes="(min-width: 640px) 50vw, 92vw" />
-      </div>
-      <div class="bio">
-        <div>
-          <Nom>{personne.data.nom}</Nom>
-          <p class="role discret">{personne.data.role}</p>
-        </div>
-        <div>
-          <Texte />
+  presentes.map(({ personne, Texte }) => (
+    <article>
+      <Portrait personne={personne} sizes="(min-width: 800px) 22rem, 60vw" />
+      <div>
+        <Nom>{personne.data.nom}</Nom>
+        <p class="role">{personne.data.role}</p>
+        <Texte />
+        <p class="lien">
           {personne.data.linkedin && (
-            <p class="lien">
-              <a href={personne.data.linkedin}>LinkedIn de {personne.data.nom}</a>
-            </p>
+            <a href={personne.data.linkedin}>LinkedIn de {personne.data.nom}</a>
           )}
-        </div>
+        </p>
       </div>
     </article>
   ))
 }
-<ul class="membres">
+<ul>
   {
-    membres.map((personne) => (
+    rang.map((personne) => (
       <li>
-        <Portrait personne={personne} sizes="(min-width: 640px) 24vw, 30vw" />
+        <Portrait personne={personne} sizes="(min-width: 640px) 14rem, 42vw" />
         <Nom>{personne.data.nom}</Nom>
-        <p class="role discret">{personne.data.role}</p>
-        {projetsDe(personne).map((projet) => <p><a href={adresseDe(projet)}>{projet.data.nom}</a></p>)}
+        {personne.data.fondateur && <p class="role">{personne.data.role}</p>}
         {personne.data.linkedin && (
           <p>
             <a href={personne.data.linkedin} aria-label={`LinkedIn de ${personne.data.nom}`}>
@@ -67,70 +56,75 @@ const projetsDe = ({ data }: CollectionEntry<'equipe'>) =>
 </ul>
 
 <style>
-  .fondateur :is(h2, h3) {
-    font-size: clamp(2.75rem, 6.6vw, 7.5rem);
-    line-height: 0.92;
-  }
-
-  .fondateur .role {
-    margin-top: 0.6rem;
-  }
-
-  .bio {
+  ul {
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(2rem, 4.5vw, 4.5rem) clamp(1rem, 3vw, 3rem);
+  }
+
+  li {
+    width: calc((100% - 1rem) / 2);
+    font-size: 1.125rem;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  li :global(.portrait) {
+    width: min(100%, 13.5rem);
+    margin: 0 auto 1.1rem;
+  }
+
+  li :is(h2, h3) {
+    margin-bottom: 0.3rem;
+    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  }
+
+  .role {
+    font-weight: 500;
+  }
+
+  article {
+    display: grid;
+    gap: 1.75rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    max-width: 62rem;
+    margin: 0 auto clamp(3.5rem, 7vw, 7rem);
+  }
+
+  article :global(.portrait) {
+    width: min(70vw, 22rem);
+  }
+
+  article h2 {
+    font-size: clamp(2.25rem, 4vw, 4rem);
+  }
+
+  article .role {
+    margin-block: 0.4rem 1rem;
+    font-size: 1.375rem;
   }
 
   .lien {
-    margin-top: 1rem;
+    margin-top: 0.9rem;
   }
 
-  .membres {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem 0.875rem;
-    align-items: start;
-    margin-top: clamp(3rem, 5vw, 5rem);
-    line-height: 1.35;
+  @media (max-width: 799px) {
+    article {
+      justify-items: center;
+      text-align: center;
+    }
   }
 
-  .membres :is(h2, h3) {
-    margin-block: 0.9rem 0.35rem;
-    font-size: clamp(1.375rem, 2.4vw, 2.25rem);
-  }
-
-  @media (max-width: 639px) {
-    .membres {
-      font-size: 1rem;
+  @media (min-width: 800px) {
+    article {
+      grid-template-columns: 22rem minmax(0, 1fr);
     }
   }
 
   @media (min-width: 640px) {
-    .photo {
-      grid-column: r / e2;
-      margin-right: calc(14 / 403 * 100vw);
-    }
-
-    .bio {
-      grid-column: e2 / fin;
-    }
-
-    /* Les membres commencent sous le premier E du mot. */
-    .membres {
-      margin-left: calc(115 / 403 * 100%);
-      gap: 3rem calc(14 / 403 * 100vw);
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .membres {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .photo :global(.portrait) {
-      aspect-ratio: 1;
+    li {
+      width: calc((100% - 3 * clamp(1rem, 3vw, 3rem)) / 4 - 0.1px);
     }
   }
 </style>

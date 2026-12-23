@@ -1,0 +1,67 @@
+---
+---
+
+<svg viewBox="0 0 480 350" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <!-- Fenêtre -->
+  <path d="M66 74H146V168H66Z" fill="#0A2A20" stroke="#4F8A70" stroke-width="5"></path>
+  <circle cx="118" cy="104" r="13" fill="#F7F4EC"></circle>
+  <path d="M106 74V168M66 121H146" stroke="#4F8A70" stroke-width="4"></path>
+  <!-- Lampe -->
+  <path class="lueur" d="M206 98H282L386 260H102Z" fill="#E3A23B"></path>
+  <path d="M244 -400V66" stroke="#C5D1C6" stroke-width="4"></path>
+  <path d="M226 66H262L286 98H202Z" fill="#E3A23B" stroke="#0A2A20" stroke-width="4" stroke-linejoin="round"></path>
+  <path d="M232 98A12 12 0 0 0 256 98Z" fill="#F7F4EC"></path>
+  <g stroke="#0A2A20" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Tabourets -->
+    <path d="M62 350L70 296M116 350L108 296" fill="none" stroke="#B9793F" stroke-width="9"></path>
+    <path d="M54 284H124V297H54Z" fill="#E9C98F"></path>
+    <path d="M372 350L380 312M426 350L418 312" fill="none" stroke="#B9793F" stroke-width="9"></path>
+    <path d="M364 300H434V313H364Z" fill="#E9C98F"></path>
+    <!-- Table -->
+    <path d="M142 274H156V350H142ZM332 274H346V350H332Z" fill="#B9793F"></path>
+    <path d="M122 260H366V275H122Z" fill="#E9C98F"></path>
+    <!-- Cahier ouvert -->
+    <path d="M150 259Q170 247 190 257Q210 247 230 259Z" fill="#F7F4EC"></path>
+    <!-- Bandes de fractions, dressées contre une boîte -->
+    <path d="M300 208H352V259H300Z" fill="#F7F4EC"></path>
+    <path d="M307 216H345V228H307ZM307 238H345V250H307Z" fill="#F7F4EC" stroke-width="3"></path>
+    <path d="M307 216H326V228H307ZM307 238H326V250H307Z" fill="#E3A23B" stroke-width="3"></path>
+    <path d="M316.500 238V250M335.500 238V250" stroke-width="3"></path>
+    <!-- Téléphone -->
+    <path d="M240 170H284Q290 170 290 176V253Q290 259 284 259H240Q234 259 234 253V176Q234 170 240 170Z" fill="#0A2A20"></path>
+  </g>
+  <path d="M240 178H284V251H240Z" fill="#F7F4EC"></path>
+  <path d="M240 233H284V251H240Z" fill="#1F6F54"></path>
+  <g class="pousse">
+    <path d="M262 233V200" stroke="#1F6F54" stroke-width="4" stroke-linecap="round"></path>
+    <path d="M262 216Q246 216 246 202Q260 202 262 216Z" fill="#1F6F54"></path>
+    <path d="M262 206Q278 206 278 190Q263 191 262 206Z" fill="#E3A23B"></path>
+  </g>
+</svg>
+
+<style>
+  .lueur {
+    opacity: 0.2;
+    transition: opacity 400ms;
+  }
+
+  :global(a:is(:hover, :focus-visible)) .lueur {
+    opacity: 0.38;
+  }
+
+  .pousse {
+    transform-origin: 262px 233px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(a:is(:hover, :focus-visible)) .pousse {
+      animation: pousse 700ms cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+  }
+
+  @keyframes pousse {
+    from {
+      transform: scale(0.2);
+    }
+  }
+</style>

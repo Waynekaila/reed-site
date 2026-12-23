@@ -1,0 +1,46 @@
+---
+import logo from '../assets/logo/reed-logo.svg?raw';
+import { lireReed } from '../lib/contenus';
+
+const { data } = await lireReed();
+const whatsapp = data.whatsapp?.replace(/\D/g, '');
+---
+
+<footer class="page">
+  <div class="logo" set:html={logo} />
+  <p>{data.ville}</p>
+  <ul>
+    {data.email && <li><a href={`mailto:${data.email}`}>{data.email}</a></li>}
+    {whatsapp && <li><a href={`https://wa.me/${whatsapp}`}>WhatsApp</a></li>}
+    <li><a href={data.linkedin}>LinkedIn</a></li>
+  </ul>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    padding-block: 1.75rem;
+  }
+
+  .logo :global(svg) {
+    display: block;
+    width: auto;
+    height: 2.5rem;
+    margin-left: -0.125rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin-left: auto;
+  }
+
+  a {
+    display: block;
+    padding-block: 0.5rem;
+  }
+</style>

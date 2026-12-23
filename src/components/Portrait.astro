@@ -1,0 +1,59 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { initiales, photoDe } from '../lib/contenus';
+
+interface Props {
+  personne: CollectionEntry<'equipe'>;
+  sizes: string;
+}
+
+const { personne, sizes } = Astro.props;
+const { nom } = personne.data;
+const photo = photoDe(personne.id);
+---
+
+<div class="portrait">
+  {
+    photo ? (
+      <Picture
+        src={photo}
+        alt={`Portrait de ${nom}`}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={[240, 480, 800]}
+        sizes={sizes}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <span aria-hidden="true">{initiales(nom)}</span>
+    )
+  }
+</div>
+
+<style>
+  .portrait {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--vert);
+    color: var(--blanc);
+  }
+
+  .portrait :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  span {
+    position: absolute;
+    bottom: 6cqw;
+    left: 7cqw;
+    font: 700 42cqw / 0.76 var(--titres);
+  }
+</style>

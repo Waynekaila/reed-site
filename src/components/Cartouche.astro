@@ -1,0 +1,50 @@
+---
+interface Props {
+  champs: { nom: string; valeur?: string; href?: string }[];
+}
+
+const champs = Astro.props.champs.filter(({ valeur }) => valeur);
+---
+
+<dl>
+  {
+    champs.map(({ nom, valeur, href }) => (
+      <div>
+        <dt>{nom}</dt>
+        <dd>{href ? <a href={href}>{valeur}</a> : valeur}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  dl {
+    border: 1px solid var(--vert);
+    background: var(--blanc);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  div + div {
+    border-top: 1px solid var(--vert);
+  }
+
+  dt,
+  dd {
+    padding: 0.55rem 0.7rem;
+  }
+
+  dt {
+    border-right: 1px solid var(--vert);
+    color: var(--vert-sourd);
+  }
+
+  dd {
+    font-weight: 600;
+  }
+</style>

@@ -13,6 +13,9 @@ interface Props {
 const { lettre, projet, href } = Astro.props;
 const { largeur, trace } = lettres[lettre];
 const image = imageDeLettre(projet);
+// L'image remplit la hauteur de la lettre : sa largeur affichée dépend de sa forme.
+const forme = image ? image.src.width / image.src.height : 1;
+const cote = { gauche: 'left', centre: 'center', droite: 'right' }[projet.data.cadrage ?? 'centre'];
 const decoupe = `decoupe-${projet.id}`;
 ---
 
@@ -33,8 +36,9 @@ const decoupe = `decoupe-${projet.id}`;
           alt=""
           formats={['avif']}
         fallbackFormat="webp"
-          widths={[240, 390]}
-          sizes="25vw"
+          widths={[240, 390, 800, 1280]}
+          sizes={`${Math.ceil(Math.max(25, 35 * forme))}vw`}
+          style={`object-position: ${cote} top`}
           loading="lazy"
           decoding="async"
           fetchpriority="low"
@@ -82,7 +86,6 @@ const decoupe = `decoupe-${projet.id}`;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top;
   }
 
   .ouverture :global(picture),

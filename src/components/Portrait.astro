@@ -2,7 +2,6 @@
 import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import { initiales, photoDe } from '../lib/contenus';
-import { teintesDe } from '../lib/couleurs';
 
 interface Props {
   personne: CollectionEntry<'equipe'>;
@@ -10,14 +9,11 @@ interface Props {
 }
 
 const { personne, sizes } = Astro.props;
-const { nom, projets } = personne.data;
+const { nom } = personne.data;
 const photo = photoDe(personne.id);
-// Le ciel du cercle est celui des projets de la personne, côte à côte s'il y en a plusieurs.
-const ciels = (projets?.length ? projets.map(({ id }) => teintesDe(id)) : [teintesDe('')]);
-const part = 200 / ciels.length;
 ---
 
-<div class="portrait" style={`--anneau: ${ciels[0]!.fond}`}>
+<div class="portrait">
   {
     photo ? (
       <Picture
@@ -32,11 +28,8 @@ const part = 200 / ciels.length;
       />
     ) : (
       <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-        {ciels.map(({ fond }, i) => (
-          <rect x={i * part} width={part + 1} height="200" fill={fond} />
-        ))}
         <path d="M0 146Q50 138 100 146T200 146V200H0Z" fill="#5A3A26" />
-        <text x="100" y="147" text-anchor="middle" font-size="98" font-weight="800" fill={ciels[0]!.texte}>
+        <text x="100" y="147" text-anchor="middle" font-size="98" font-weight="800" fill="#22392F">
           {initiales(nom)}
         </text>
       </svg>
@@ -49,10 +42,11 @@ const part = 200 / ciels.length;
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: 50%;
+    background: var(--ciel);
   }
 
   .portrait:has(:global(img)) {
-    border: clamp(5px, 0.5vw, 8px) solid var(--anneau);
+    border: clamp(5px, 0.5vw, 8px) solid var(--ciel);
   }
 
   svg {

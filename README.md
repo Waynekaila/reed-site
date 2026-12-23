@@ -30,7 +30,7 @@ Le site présente REED, son équipe et ses projets. Vous pouvez tout modifier de
 
 5. Cliquez sur **Commit changes**, puis encore sur **Commit changes**.
 
-`ordre` règle la place sur la page : le plus petit nombre passe en premier. Sous `projets`, écrivez le nom du dossier du projet : `nhill`, `motoculteur-electrique` ou `elikya`. Pour plusieurs projets, mettez une ligne par projet. Sans projet, effacez la ligne `projets:` et celles du dessous. La personne s’ajoute aussi toute seule dans l’équipe du projet.
+`ordre` règle la place sur la page : le plus petit nombre passe en premier. Sous `projets`, écrivez le nom du dossier du projet : `nhill`, `motoculteur-electrique` ou `elikya`. Pour plusieurs projets, mettez une ligne par projet. Sans projet, effacez la ligne `projets:` et celles du dessous. La personne s’ajoute alors toute seule dans l’équipe indiquée sur la fiche du projet. La page Équipe ne précise pas les projets.
 
 ## Modifier une fiche
 
@@ -45,7 +45,7 @@ Le site présente REED, son équipe et ses projets. Vous pouvez tout modifier de
 3. Cliquez sur **Add file**, puis **Upload files**.
 4. Glissez la photo dans la page, puis cliquez sur **Commit changes**.
 
-La photo s’affiche dans un cercle, en noir et blanc, et reprend ses couleurs quand on passe la souris dessus. Prenez une photo d’au moins 800 pixels de large, avec le visage au centre, un peu vers le haut. Sans photo, le cercle montre les initiales, sur la couleur du projet. Les formats acceptés sont JPG, PNG, WebP et AVIF. Les photos HEIC d’un iPhone doivent d’abord être converties en JPG. Le site réduit le poids des photos tout seul.
+La photo s’affiche dans un cercle, en noir et blanc, et reprend ses couleurs quand on passe la souris dessus. Prenez une photo d’au moins 800 pixels de large, avec le visage au centre, un peu vers le haut. Sans photo, le cercle montre les initiales. Les formats acceptés sont JPG, PNG, WebP et AVIF. Les photos HEIC d’un iPhone doivent d’abord être converties en JPG. Le site réduit le poids des photos tout seul.
 
 ## Ajouter une image à un projet
 

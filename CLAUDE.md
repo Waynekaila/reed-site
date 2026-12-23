@@ -19,7 +19,7 @@ Site statique en Astro et TypeScript, hébergé sur Vercel. Tout est en françai
 - Les scènes sont dans `src/components/scenes/`, reliées aux projets dans `src/components/Scene.astro`. Leur repère fait 480 × 350, le sol est à y = 350, les contours sont en `#22392F`.
 - Couleurs dans `src/styles/global.css`, et le fond de chaque projet dans `src/lib/couleurs.ts`.
 - Alegreya Sans : 800 pour les titres, 500 pour les phrases fortes, 400 pour le texte.
-- L’équipe est centrée : un titre sur deux lignes (400 puis 800), puis des cercles. Sans photo, les initiales sont posées sur le sol, sous le ciel des projets de la personne.
+- L’équipe est centrée : un titre sur deux lignes (400 puis 800), puis des cercles. Sans photo, les initiales sont posées sur le sol. Ne pas y préciser les projets de chacun : ils sont sur les fiches des projets.
 - Un dessin doit se voir comme un dessin. Celui du motoculteur porte la mention « Dessin de principe ».
 - À éviter : cartes arrondies avec ombre, dégradés, étiquettes en capitales, numéros 01 02 03, fondus au défilement, emojis, images de banque ou générées.
 - Seule animation : une scène réagit quand on la survole ou qu’on l’atteint au clavier.

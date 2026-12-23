@@ -1,7 +1,7 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
 import Portrait from './Portrait.astro';
-import { adresseDe, lireEquipe, lireProjets } from '../lib/contenus';
+import { lireEquipe } from '../lib/contenus';
 
 interface Props {
   /** La page Équipe présente le fondateur à part, avec son parcours. */
@@ -10,7 +10,6 @@ interface Props {
 
 const { detail = false } = Astro.props;
 const equipe = await lireEquipe();
-const projets = await lireProjets();
 const Nom = detail ? 'h2' : 'h3';
 const presentes = await Promise.all(
   equipe
@@ -18,8 +17,6 @@ const presentes = await Promise.all(
     .map(async (personne) => ({ personne, Texte: (await render(personne)).Content })),
 );
 const rang = equipe.filter(({ data }) => !(detail && data.fondateur));
-const projetsDe = ({ data }: CollectionEntry<'equipe'>) =>
-  projets.filter((projet) => data.projets?.some(({ id }) => id === projet.id));
 ---
 
 {
@@ -46,11 +43,6 @@ const projetsDe = ({ data }: CollectionEntry<'equipe'>) =>
         <Portrait personne={personne} sizes="(min-width: 640px) 14rem, 42vw" />
         <Nom>{personne.data.nom}</Nom>
         {personne.data.fondateur && <p class="role">{personne.data.role}</p>}
-        {projetsDe(personne).map((projet) => (
-          <p>
-            <a href={adresseDe(projet)}>{projet.data.nom}</a>
-          </p>
-        ))}
         {personne.data.linkedin && (
           <p>
             <a href={personne.data.linkedin} aria-label={`LinkedIn de ${personne.data.nom}`}>

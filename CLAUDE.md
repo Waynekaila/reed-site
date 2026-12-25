@@ -36,8 +36,8 @@ Site statique en Astro et TypeScript, hébergé sur Vercel. Tout est en françai
 ## Partage
 
 - Chaque page donne à `Page.astro` le nom de son image de 1200 × 630 px, dessinée à la construction par `src/pages/partage/[nom].png.ts`.
-- Les adresses complètes viennent de `VERCEL_PROJECT_PRODUCTION_URL`, fournie par Vercel.
+- L’adresse du site est écrite dans `astro.config.mjs`. Ne la changer que si la nouvelle est déjà rattachée au projet dans Vercel.
 
 ## Étape en cours
 
-Le site est en ligne : https://reed-site-phi.vercel.app. Chaque changement passe par une pull request.
+Le site est en ligne : https://reed.vercel.app. Chaque changement passe par une pull request.

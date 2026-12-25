@@ -8,4 +8,4 @@ projets:
 linkedin: https://www.linkedin.com/in/wayne-tshingi
 ---
 
-Étudiant en dernière année de licence en génie mécanique à la Faculté polytechnique de l’Université de Kinshasa. Certifié CSWP (Certified SOLIDWORKS Professional).
+Étudiant en génie mécanique, Wayne a fondé REED pour construire des réponses concrètes à des problèmes vus sur le terrain.
